@@ -6,23 +6,37 @@ description: "FAAC 3.2 release: libfaac gains an xHE-AAC (USAC) encoder and FAAD
 
 # FAAC 3.2: open-source xHE-AAC
 
-xHE-AAC (the USAC object type) is the AAC family's low-bitrate profile: one core for speech and music, mandatory dynamic range control, useful stereo from 12 kbps. Until now open source could only do half of it. [exhale](https://gitlab.com/ecodis/exhale) encodes but does not decode; FFmpeg, FDK-AAC and Apple decode but do not encode (FFmpeg's native decoder drops frames that the others play). FAAC 3.2 ships both halves from one library pair: libfaac encodes xHE-AAC when built with `-Dencoder-usac=true` (`faac --object-type xhe-aac`), and libfaad3 decodes it in every default build (`decoder-usac` is on).
+Need good audio at 12–64 kbps — speech, podcasts, weak links — and the ability to play it back from open-source code? Until now that was half-served: [exhale](https://gitlab.com/ecodis/exhale) encodes xHE-AAC but does not decode; FFmpeg, FDK-AAC and Apple decode but do not encode (FFmpeg's native decoder drops frames that the others play). FAAC 3.2 closes both halves in one library pair: libfaac encodes, libfaad3 decodes.
 
-## How it scores
+## What you can do now
 
-In our benchmark at matched bitrates (10% of the corpus, objective scores, [method](/docs/aac-benchmark)):
+| Capability | How | Notes |
+| :--- | :--- | :--- |
+| Encode xHE-AAC (USAC) | `meson setup -Dencoder-usac=true`, then `faac --object-type xhe-aac` | opt-in, so the default build stays small |
+| Decode xHE-AAC | FAAD3 default build (`decoder-usac` on) | no flag needed |
+| Round-trip your own streams | FAAC encodes, FAAD3 decodes | one pair, one license (LGPL v2.1+) |
+| Run in real time without PSRAM | ESP32-S3 and classic ESP32 | decode 2.0–9.6× real time, encode 1.5–8.6× ([details](/docs/esp32-aac#xhe-aac)) |
+| Use the speech core and DRC | speech mode; `-Dencoder-unidrc=true` to write DRC, `decoder-unidrc` on to apply | 16 kHz mono speech is first-class |
 
-- **Against FAAC's own ladder:** xHE-AAC scores 0.2–0.4 MOS above HE-AAC v2 at 24–64 kbps stereo (3.94 vs 3.62 at 24 kbps, 4.67 vs 4.23 at 64 kbps) and 0.13–0.34 above LC at 16–32 kbps mono speech. Above 128 kbps the profiles level out, as they should.
-- **Against FDK-AAC's best profile:** xHE-AAC leads at every stereo rung, 3.94 vs 3.60 at 24 kbps up to 4.67 vs 4.56 at 64 kbps. FDK-AAC has no USAC encoder to put next to it.
-- **Speed:** xHE-AAC encode costs about 2–3× LC's encode time but stays far above real time (100–290× on the test host), and it runs in real time on an ESP32 without PSRAM: [decode 2.0–2.4× real time stereo at 48 kHz on the ESP32-S3, 8–9.6× mono speech at 16 kHz; encode from internal RAM at 68–93 KB heap](/docs/esp32-aac#xhe-aac).
+## How it scores at low bitrates
 
-## Why this pair and not the others
+Matched-bitrate benchmark, objective scores ([method](/docs/aac-benchmark)):
 
-- **exhale** encodes xHE-AAC well but is encoder-only; pairing it with FAAD3 means two codebases and two projects.
-- **FFmpeg** decodes USAC only in some builds and drops frames when it does; its native encoder is LC-only.
-- **FDK-AAC and Apple** decode xHE-AAC but do not encode it (FDK-AAC also ships under a custom license that grants no patent rights; FAAC and FAAD3 are LGPL v2.1+).
+| Content and bitrate | xHE-AAC | HE-AAC v2 | Best FDK-AAC profile |
+| :--- | :---: | :---: | :---: |
+| Stereo, 24 kbps | **3.94** | 3.62 | 3.60 |
+| Stereo, 64 kbps | **4.67** | 4.23 | 4.56 |
+| Mono speech, 16–32 kbps | leads LC by 0.13–0.34 | — | — |
 
-One pair, one license, encoder and decoder that round-trip each other's streams — and the same pair runs on a microcontroller.
+Above 128 kbps the profiles level out, as they should. Encode costs about 2–3× LC's time but stays far above real time on the test host (100–290×).
+
+## Why not the others
+
+| Option | Gap |
+| :--- | :--- |
+| exhale | encoder-only; pairing it with FAAD3 means two codebases and two projects |
+| FFmpeg | decodes USAC only in some builds and drops frames when it does; native encoder is LC-only |
+| FDK-AAC and Apple | decode-only; FDK-AAC's custom license grants no patent rights |
 
 ## Patents
 
