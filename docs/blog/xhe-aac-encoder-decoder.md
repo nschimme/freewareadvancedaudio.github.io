@@ -28,6 +28,13 @@ One pair, one license, encoder and decoder that round-trip each other's streams 
 
 xHE-AAC is not patent-free. Via Licensing Alliance's [AAC program](https://www.via-la.com/licensing-programs/aac/) covers xHE-AAC at no extra cost to licensees, and those patents have not expired: the latest observed USAC and uniDRC families run to 2034. Products that encode or decode xHE-AAC need a license until then; AAC-LC and HE-AAC v1 patents remain expired. See [patent status](/docs/comparison#patent-status-by-aac-profile).
 
+## Also new since 3.1.2
+
+- **MPEG-D DRC for xHE-AAC, both ends.** FAAC applies uniDRC when built with `-Dencoder-unidrc=true` (off by default); FAAD3 reads and applies DRC by default (`decoder-unidrc`), and the stats build reports xHE-AAC and DRC activity per stream.
+- **A speech mode for the xHE core**, so the 16 kHz speech core is a first-class choice rather than a side effect of the bitrate.
+- **libfaam fixes:** tags of a file that was cut short can be edited, and chapter edits now build the same way for size and speed.
+- **Build robustness:** every source compiles in every build configuration — mono whole-tree builds guard the PS and stereo hooks — and long blocks with short transition slopes are windowed in one pass.
+
 ## Try it
 
 ```
