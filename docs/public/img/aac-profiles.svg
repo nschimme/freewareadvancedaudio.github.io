@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">How the AAC profiles stack</title>
-  <desc id="dsc">HE-AAC v1 and v2 are AAC-LC with SBR and PS sidecars bolted on top. USAC, also called xHE-AAC, keeps the same tools plus a speech core and dynamic range control inside one core, and its auto mode is internal to the encoder.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">How the AAC profiles stack, and which to pick</title>
+  <desc id="dsc">HE-AAC v1 and v2 are AAC-LC with SBR and PS sidecars bolted on top. USAC, also called xHE-AAC, keeps the same tools plus a speech core and dynamic range control inside one core, and its auto mode is internal to the encoder. Below: AAC-LC wins at 128 kbps and up where profiles converge, HE-AAC v1 at 16-96 kbps, HE-AAC v2 at 16-24 kbps, xHE-AAC at 12-64 kbps for speech or mixed content.</desc>
   <style>
     :root { color: #1f2328; }
     @media (prefers-color-scheme: dark) { :root { color: #c9d1d9; } }
@@ -50,4 +50,10 @@
   <text class="s" x="730" y="300">Auto is internal:</text>
   <text class="s" x="730" y="318">the encoder switches</text>
   <text class="s" x="730" y="336">core per frame.</text>
+
+  <text class="h" x="60" y="398">Which one, and why</text>
+  <text class="s" x="60" y="420">128 kbps and up: AAC-LC — above the crossover the profiles converge, the core is enough.</text>
+  <text class="s" x="60" y="440">16–96 kbps: HE-AAC v1 — SBR buys bandwidth the core cannot reach.</text>
+  <text class="s" x="60" y="460">16–24 kbps: HE-AAC v2 — PS makes stereo affordable at the same rate.</text>
+  <text class="s" x="60" y="480">12–64 kbps, speech or mixed: xHE-AAC — speech core and DRC; the auto choice is inside the encoder.</text>
 </svg>

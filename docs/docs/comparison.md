@@ -39,7 +39,7 @@ The FAAC project wrote this page and ran the [benchmark](/docs/aac-benchmark) it
 
 Profiles are not a quality ladder; each wins in a range. At 48 kHz stereo, HE-AAC v2 leads at 16–24 kbps, xHE-AAC leads at 24–64 kbps, and above 128 kbps the profiles converge; crossovers vary by encoder, sample rate and content. Exact scores, method and caveats: the [benchmark](/docs/aac-benchmark).
 
-![How the AAC profiles stack: HE-AAC v1 and v2 add SBR and PS sidecars to an AAC-LC core, while USAC (xHE-AAC) keeps the same tools plus a speech core and uniDRC inside one core](/img/aac-profiles.svg)
+![How the AAC profiles stack and which to pick: HE-AAC v1 and v2 add SBR and PS sidecars to an AAC-LC core, while USAC (xHE-AAC) keeps the same tools plus a speech core and uniDRC inside one core; AAC-LC wins at 128 kbps and up, HE-AAC v1 at 16-96 kbps, HE-AAC v2 at 16-24 kbps, xHE-AAC at 12-64 kbps](/img/aac-profiles.svg)
 
 Test your own audio with the [browser converter](/playground) or the [listening guide](/docs/listening).
 
