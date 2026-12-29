@@ -32,6 +32,9 @@ xHE-AAC is not patent-free. Via Licensing Alliance's [AAC program](https://www.v
 
 - **MPEG-D DRC for xHE-AAC, both ends.** FAAC applies uniDRC when built with `-Dencoder-unidrc=true` (off by default); FAAD3 reads and applies DRC by default (`decoder-unidrc`), and the stats build reports xHE-AAC and DRC activity per stream.
 - **A speech mode for the xHE core**, so the 16 kHz speech core is a first-class choice rather than a side effect of the bitrate.
+- **5.1.2 in both directions.** FAAC encodes 5.1.2 with two top front speakers to MP4; FAAD3 decodes it, where it refused such files. Low-channel builds now play 5.1 and 7.1 mixed down (`--downmix`, new `decoder-downmix` option) instead of refusing.
+- **Less memory, less time.** The stereo encoder at 48 kHz takes 66 instead of 90 KiB for AAC-LC and 80 instead of 141 for HE-AAC (82 with v2 instead of 183); HE-AAC v2 encodes about 30% faster on an ESP32-S3; lookup tables give back 9 KB (FAAD) and 2 KB (FAAC) of static RAM, and `-Dconst-tables=true` trades flash for RAM on microcontrollers.
+- **HE-AAC sounds closer to the standard.** SBR envelopes start at the attack, high-band gains are smoothed per time slot as the spec asks, and lost or damaged frames are concealed instead of bursting the treble — the case radio reception produces.
 - **libfaam fixes:** tags of a file that was cut short can be edited, and chapter edits now build the same way for size and speed.
 - **Build robustness:** every source compiles in every build configuration — mono whole-tree builds guard the PS and stereo hooks — and long blocks with short transition slopes are windowed in one pass.
 
