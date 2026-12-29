@@ -28,13 +28,12 @@ Need good audio at 12–64 kbps — speech, podcasts, weak links — and the abi
 
 Matched-bitrate benchmark, objective scores ([method](/docs/aac-benchmark)):
 
-| Content and bitrate | xHE-AAC | HE-AAC v2 | Best FDK-AAC profile |
+| Stereo bitrate | xHE-AAC | AAC-LC at the same bitrate | AAC-LC needs for the same score |
 | :--- | :---: | :---: | :---: |
-| Stereo, 24 kbps | **3.94** | 3.62 | 3.60 |
-| Stereo, 64 kbps | **4.67** | 4.23 | 4.56 |
-| Mono speech, 16–32 kbps | leads LC by 0.13–0.34 | — | — |
+| 24 kbps | **3.94** | 3.27 | ~48 kbps |
+| 64 kbps | **4.67** | 4.18 | ~2.5× the bitrate |
 
-Above 128 kbps the profiles level out, as they should. Encode costs about 2–3× LC's time but stays far above real time on the test host (100–290×).
+Mono speech 16–32 kbps: xHE-AAC leads AAC-LC by 0.13–0.34 MOS. It also beats every other encoder's best profile at each stereo rung (3.94 vs 3.60 at 24 kbps). Above 128 kbps the profiles level out, as they should. Encode costs about 2–3× LC's time but stays far above real time on the test host (100–290×).
 
 ## Why this pair
 
