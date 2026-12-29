@@ -9,7 +9,7 @@ description: "FAAC and FAAD3 benchmarked against FDK-AAC, Apple, FFmpeg, Ittiam 
 
 - **Quality at a given bitrate:** see the [encoder quality chart](#aac-encoder-quality-faac-vs-fdk-aac-apple-aac-and-ffmpeg), which covers 16 to 320 kbps.
 - **Speed and memory:** see [encoder speed, memory and bitrate accuracy](#aac-encoder-speed-memory-and-bitrate-accuracy) and [decoder quality and speed](#aac-decoder-quality-and-speed).
-- **Size and microcontrollers:** see [build size](#aac-library-size-faac-and-faad3-vs-fdk-aac) and [AAC on ESP32](/docs/esp32-aac), including the [build options](/docs/esp32-aac#trim-the-build) that shrink FAAC and FAAD to fit.
+- **Size and microcontrollers:** see [build size](#aac-library-size-faac-and-faad3-vs-fdk-aac) and [AAC on ESP32](/docs/esp32-aac), including the [build options](/docs/esp32-aac#trim-the-build) that shrink FAAC and FAAD to fit and the [const-tables](/docs/esp32-aac#tables-in-flash-dconst-tablestrue) build that trades flash for RAM.
 - **Choosing by profile, license or patents:** use the [implementation comparison](/docs/comparison). This page covers measurements only.
 
 **Who ran this:** the benchmark is run by the FAAC project on its own [benchmark suite](https://github.com/nschimme/faac-benchmark), so read the results with that in mind. Every desktop figure is from one run on **November 18, 2026** on a **MacBook Pro M1, 32 GB**. Encoder and decoder results are separate sections of one generated leaderboard, not a single head-to-head.
@@ -26,6 +26,8 @@ The chart plots average MOS (a 1.0–5.0 objective estimate, where 1.0 is poor a
 - **24 kHz mono speech:** FAAC leads by about 0.3 MOS at 28 and 32 kbps (4.663 and 4.728, against 4.337 and 4.435 for the next best).
 
 Gaps are large at 16–24 kbps. From 32 kbps up, the HE-AAC encoders stay within about 0.15 MOS of FAAC; FFmpeg, which has no HE-AAC, trails well behind through 48 kbps. Drag the marker on the chart to see the exact scores at any bitrate. At 48 kbps, for example, FAAC scores 4.348, FDK-AAC 4.267, Apple AAC 4.215, Ittiam 4.201 and FFmpeg 3.741.
+
+The xHE-AAC (USAC) profile sits below this chart's range. In a separate matched-bitrate run it scored above FAAC's own HE-AAC v2 and above FDK-AAC's best profile at 24–64 kbps stereo; see [open-source xHE-AAC](/blog/xhe-aac-encoder-decoder).
 
 ## AAC encoder speed, memory and bitrate accuracy {data-icon="gauge-high"}
 

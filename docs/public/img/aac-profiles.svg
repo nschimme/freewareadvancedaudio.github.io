@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">How the AAC profiles stack</title>
+  <desc id="dsc">HE-AAC v1 and v2 are AAC-LC with sidecar tools added on top. USAC, also called xHE-AAC, is one core with the same tools plus a speech core and dynamic range control inside it, and its auto mode is internal to the encoder.</desc>
+  <style>
+    .t { font: 600 15px system-ui, sans-serif; fill: currentColor; }
+    .s { font: 400 12.5px system-ui, sans-serif; fill: currentColor; opacity: .75; }
+    .h { font: 700 13px system-ui, sans-serif; fill: currentColor; }
+    .b { fill: none; stroke: currentColor; stroke-opacity: .55; stroke-width: 1.5; rx: 8; }
+    .f { fill: currentColor; opacity: .07; }
+    .a { stroke: currentColor; stroke-opacity: .6; stroke-width: 1.5; fill: none; marker-end: url(#ar); }
+  </style>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" fill-opacity=".6"/>
+    </marker>
+  </defs>
+
+  <text class="h" x="60" y="34">Sidecar profiles: one core, tools bolted on</text>
+  <rect class="f b" x="60" y="50" width="190" height="64"/>
+  <text class="t" x="80" y="78">AAC-LC</text>
+  <text class="s" x="80" y="98">MDCT transform core</text>
+  <path class="a" d="M250 82h40"/>
+  <rect class="f b" x="290" y="50" width="190" height="64"/>
+  <text class="t" x="310" y="78">+ SBR</text>
+  <text class="s" x="310" y="98">bandwidth extension</text>
+  <path class="a" d="M480 82h40"/>
+  <rect class="f b" x="520" y="50" width="190" height="64"/>
+  <text class="t" x="540" y="78">+ PS</text>
+  <text class="s" x="540" y="98">parametric stereo</text>
+  <text class="s" x="60" y="136">HE-AAC v1 = LC + SBR · HE-AAC v2 = LC + SBR + PS · stereo, 32 kHz and up</text>
+
+  <text class="h" x="60" y="186">Unified profile: the tools live inside one core</text>
+  <rect class="f b" x="60" y="202" width="650" height="118"/>
+  <text class="t" x="80" y="230">USAC (xHE-AAC)</text>
+  <rect class="b" x="80" y="246" width="140" height="52"/>
+  <text class="s" x="94" y="268">AAC / TCX</text>
+  <text class="s" x="94" y="286">music core</text>
+  <rect class="b" x="232" y="246" width="100" height="52"/>
+  <text class="s" x="246" y="268">SBR</text>
+  <text class="s" x="246" y="286">inside</text>
+  <rect class="b" x="344" y="246" width="100" height="52"/>
+  <text class="s" x="358" y="268">PS</text>
+  <text class="s" x="358" y="286">inside</text>
+  <rect class="b" x="456" y="246" width="120" height="52"/>
+  <text class="s" x="470" y="268">speech core</text>
+  <text class="s" x="470" y="286">low bitrates</text>
+  <rect class="b" x="588" y="246" width="100" height="52"/>
+  <text class="s" x="602" y="268">uniDRC</text>
+  <text class="s" x="602" y="286">loudness</text>
+  <text class="s" x="730" y="252">Auto is internal:</text>
+  <text class="s" x="730" y="270">the encoder switches</text>
+  <text class="s" x="730" y="288">core per frame.</text>
+
+  <text class="h" x="60" y="360">Choosing and targets</text>
+  <text class="s" x="60" y="384">FAAC --object-type auto picks LC, HE-v1 or HE-v2 by bitrate and channels.</text>
+  <text class="s" x="60" y="406">xHE-AAC needs no switch: its auto choice is inside the encoder.</text>
+  <text class="s" x="60" y="428">MCU with FPU: FAAD3 decodes all three in real time; FAAC encodes LC, HE and xHE (-Dencoder-usac=true).</text>
+  <text class="s" x="60" y="450">Streaming at 12-64 kbps: xHE-AAC leads; above 128 kbps the profiles level out.</text>
+</svg>

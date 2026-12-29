@@ -27,7 +27,7 @@ features:
     linkText: "Compare encoding speed"
   - icon: "<i class=\"fa-solid fa-sliders feature-icon feature-icon--blue\" aria-hidden=\"true\"></i>"
     title: "Build only what you need"
-    details: "Switch off HE-AAC, DAB, DRC, or extra channels at build time. On ESP32 the decoder builds from 29 KB and the encoder from 37 KB of flash."
+    details: "Switch off HE-AAC, DAB, DRC, or extra channels at build time, or move the lookup tables into flash and give back nearly all static RAM. On ESP32 the decoder builds from 29 KB and the encoder from 37 KB of flash."
     link: "/docs/esp32-aac#trim-the-build"
     linkText: "See build options"
   - icon: "<i class=\"fa-solid fa-headphones feature-icon feature-icon--violet\" aria-hidden=\"true\"></i>"
@@ -60,13 +60,13 @@ Every feature is a build option: HE-AAC (SBR), HE-AAC v2 (PS), DAB frames, dynam
 
 <Esp32Showcase view="build" />
 
-## AAC-LC and HE-AAC. Faster than real time. On an ESP32. {data-icon="microchip"}
+## AAC-LC, HE-AAC and xHE-AAC. Faster than real time. On an ESP32. {data-icon="microchip"}
 
-The same FAAC and FAAD libraries that lead on powerful machines also run in real time on the ESP32-S3 and the original ESP32. Even the original ESP32, without PSRAM, decodes AAC-LC and HE-AAC v1 in real time.
+The same FAAC and FAAD libraries that lead on powerful machines also run in real time on the ESP32-S3 and the original ESP32. Even the original ESP32, without PSRAM, encodes and decodes xHE-AAC at 2× real time or better.
 
 <Esp32Showcase view="home" />
 
-[Read AAC on ESP32](/docs/esp32-aac) for the encoding, decoding, and hardware details.
+[Read AAC on ESP32](/docs/esp32-aac) for the encoding, decoding, and hardware details. The same pair also encodes and decodes [xHE-AAC in open source](/blog/xhe-aac-encoder-decoder) — exhale encodes, FFmpeg and FDK-AAC only decode.
 
 ## Hear FAAC with your own music {data-icon="headphones"}
 
