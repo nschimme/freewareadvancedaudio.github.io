@@ -35,13 +35,13 @@ The FAAC project wrote this page and ran the [benchmark](/docs/aac-benchmark) it
 | 128 kbps and up | **AAC-LC** | FAAC, FDK-AAC, Apple, Ittiam, FFmpeg `aac` | Expired |
 | 16–96 kbps | **HE-AAC v1** | FAAC, FDK-AAC, Apple, Ittiam. Not FFmpeg `aac`. | Expired |
 | 16–24 kbps | **HE-AAC v2** | FDK-AAC, Apple, Ittiam, or FAAC with `encoder-ps` (off by default) | Parametric Stereo to 2030 |
-| 12–64 kbps, speech or mixed | **xHE-AAC (USAC)** | FAAC with `encoder-usac` (off by default), [exhale](https://gitlab.com/ecodis/exhale) | Licensed; see [patent status](#patent-status-by-aac-profile) |
+| 12–64 kbps, speech or mixed | **xHE-AAC (USAC)** | FAAC with `encoder-usac` (off by default) | Licensed; see [patent status](#patent-status-by-aac-profile) |
 
-Profiles are not a quality ladder; each wins in a range. These ranges come from the FAAC project's benchmark at 48 kHz stereo ([full report](https://github.com/nschimme/faac-benchmark/discussions/127)). At 48 kbps, FAAC scores 4.348 MOS with HE-AAC v1 and 4.175 with LC. HE-AAC v2 leads at 16 kbps for FAAC, FDK-AAC and Ittiam. At 24 kbps it leads for FDK-AAC, Apple and Ittiam, while FAAC's HE-AAC v1 scores 3.464 against 3.306 for v2; FAAC's xHE-AAC leads the field at 24–64 kbps.
+Profiles are not a quality ladder; each wins in a range. At 48 kHz stereo, HE-AAC v2 leads at 16–24 kbps, xHE-AAC leads at 24–64 kbps, and above 128 kbps the profiles converge; crossovers vary by encoder, sample rate and content. Exact scores, method and caveats: the [benchmark](/docs/aac-benchmark).
 
 ![How the AAC profiles stack: HE-AAC v1 and v2 add SBR and PS sidecars to an AAC-LC core, while USAC (xHE-AAC) keeps the same tools plus a speech core and uniDRC inside one core](/img/aac-profiles.svg)
 
-Crossovers vary by encoder, sample rate and content. Test your own audio with the [browser converter](/playground) or the [listening guide](/docs/listening).
+Test your own audio with the [browser converter](/playground) or the [listening guide](/docs/listening).
 
 ### Which AAC encoder? {#choose-an-aac-encoder-for-your-application}
 
@@ -52,14 +52,14 @@ Crossovers vary by encoder, sample rate and content. Test your own audio with th
 | A terminal | **`faac`** ([CLI guide](/docs/faac-cli)), FFmpeg, or **[qaac](https://github.com/nu774/qaac)** (also encodes ALAC; needs Apple's libraries for AAC). No install: the [browser converter](/playground). |
 | An Apple-platform app | **AudioToolbox** |
 | Low-delay AAC (LD, ELD) | **FDK-AAC** or Apple. Not FAAC. |
-| xHE-AAC (USAC) | **[FAAC](/docs/faac)** with a build made with `encoder-usac`, or **[exhale](https://gitlab.com/ecodis/exhale)**. FDK-AAC decodes it but does not encode it here. [Patent restrictions](#patent-status-by-aac-profile) apply. |
+| xHE-AAC (USAC) | **[FAAC](/docs/faac)** with a build made with `encoder-usac`. [Patent restrictions](#patent-status-by-aac-profile) apply. |
 
 ### Which AAC decoder? {#aac-decoder-choices}
 
 | Where you decode | Use |
 | :--- | :--- |
-| Microcontroller with an FPU (ESP32-S3) | **[FAAD3](/docs/faad)**: real-time LC, HE-AAC, stereo HE-AAC v2 and xHE-AAC |
-| Microcontroller without an FPU (ESP32-C6, ESP8266) | **[Helix](https://github.com/earlephilhower/ESP8266Audio/blob/master/src/libhelix-aac/aacdec.c)** (no HE-AAC v2) or FDK-AAC fixed-point. FAAD3 isn't real time without an FPU. |
+| Microcontroller with an FPU (ESP32-S3, classic ESP32) | **[FAAD3](/docs/faad)**: real-time LC, HE-AAC, stereo HE-AAC v2 and xHE-AAC |
+| Microcontroller without an FPU (ESP32-C6, ESP8266) | **[FAAD3](/docs/faad)** for AAC-LC, real time on the C6; **[Helix](https://github.com/earlephilhower/ESP8266Audio/blob/master/src/libhelix-aac/aacdec.c)** for HE-AAC (no v2) and for the ESP8266; xHE-AAC is untested without an FPU. |
 | DAB+ radio | **FAAD3** decodes DAB+'s 960-sample frames in its default build (`decoder-dab`; [libfaad reference](/docs/libfaad)). |
 | DRM radio | **FDK-AAC**, the only listed decoder with DRM and DRM+ audio transport. Not FAAD3. |
 | Desktop or an existing framework | **FAAD3**, or the framework's own decoder: FFmpeg, AudioToolbox |
@@ -68,14 +68,14 @@ A radio receiver also needs demodulation and service signaling.
 
 ### How good is FAAC?
 
-In our benchmark, FAAC matches or beats FDK-AAC, Apple, FFmpeg and Ittiam on objective quality at all but two bitrates, and it is the fastest of the five. Apple edges ahead at 192 and 320 kbps, by at most 0.003 MOS, a negligible gap. The scores are computer estimates, not listening tests, and the FAAC project ran them. See the [benchmark](/docs/aac-benchmark) for charts, numbers and method, and the [listening guide](/docs/listening) to check with your own ears.
+In our benchmark, FAAC matches or beats FDK-AAC, Apple, FFmpeg and Ittiam on objective quality at all but two bitrates, and it is the fastest of the five. The scores are computer estimates, not listening tests. See the [benchmark](/docs/aac-benchmark) for charts, numbers and method, and the [listening guide](/docs/listening) to check with your own ears.
 
 ## Opus, xHE-AAC, and other alternatives {data-icon="tower-broadcast"}
 
 Both target low bitrates and mixed speech and music. Check whether every player can decode them and what they cost to run.
 
 - **Opus:** choose it for voice, WebRTC, or a player you control. FAAC and FAAD3 don't do Opus. In our [October 2026 leaderboard](https://gist.github.com/nschimme/2bfb1d981ab3c388f819a627721d47ed) on the same MacBook Pro M1, Opus scored higher on objective quality than the AAC encoders but took about 7× longer to encode than FAAC. A 2011 [Hydrogenaudio listening test](https://listening-tests.hydrogenaudio.org/igorc/results.html) at 64 kbps also rated Opus above two HE-AAC encoders.
-- **xHE-AAC:** choose it for very low bitrates when your players are known to decode it, including some DRM radio. FAAC encodes it (build with `encoder-usac`) and FAAD3 decodes it in its default build; FDK-AAC and Apple decode it too. Apart from FAAC and [exhale](https://gitlab.com/ecodis/exhale), encoders are commercial or platform-specific; verify availability. In our benchmark at matched bitrates, FAAC's xHE-AAC scores about 0.2–0.4 MOS above its own HE-AAC v2 at 24–64 kbps stereo and above LC at 16–24 kbps mono speech, and levels with them above 128 kbps. [Patent restrictions](https://www.via-la.com/licensing-programs/aac/) apply. See the [DRM specification](https://www.etsi.org/deliver/etsi_es/201900_201999/201980/04.03.00_50/es_201980v040300m.pdf).
+- **xHE-AAC:** choose it for very low bitrates when your players are known to decode it, including some DRM radio. FAAC encodes it (build with `encoder-usac`) and FAAD3 decodes it in its default build; FDK-AAC and Apple decode it too. Apart from FAAC, encoders are commercial or platform-specific; verify availability. In our benchmark at matched bitrates, FAAC's xHE-AAC scores about 0.2–0.4 MOS above its own HE-AAC v2 at 24–64 kbps stereo and above LC at 16–24 kbps mono speech, and levels with them above 128 kbps. [Patent restrictions](https://www.via-la.com/licensing-programs/aac/) apply. See the [DRM specification](https://www.etsi.org/deliver/etsi_es/201900_201999/201980/04.03.00_50/es_201980v040300m.pdf).
 
 Objective scores are computer estimates, not listening tests. The [leaderboard](https://gist.github.com/nschimme/2bfb1d981ab3c388f819a627721d47ed) has the numbers, scenarios and method.
 
@@ -93,7 +93,7 @@ Support can depend on the specific build. Rows where no listed implementation ha
 | AAC-LTP | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
 | HE-AAC v1 (SBR) | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
 | HE-AAC v2 (SBR + PS) | <span class="cmp-partial" title="Requires a build with encoder-ps; off by default">†</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
-| USAC / xHE-AAC | <span class="cmp-partial" title="Requires a build with encoder-usac; off by default">†</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
+| xHE-AAC (USAC) | <span class="cmp-partial" title="Requires a build with encoder-usac; off by default">†</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
 | AAC-LD | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
 | AAC-ELD (optionally with SBR) | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
 | DRM / DRM+ audio framing | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> |
@@ -111,13 +111,13 @@ FFmpeg builds can also include FDK-AAC or Apple AudioToolbox encoders ([FFmpeg e
 | HE-AAC v2 (SBR + PS) | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC-LD | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC-ELD | <span class="cmp-no">—</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
-| USAC / xHE-AAC | <span class="cmp-yes">✓</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
+| xHE-AAC (USAC) | <span class="cmp-yes">✓</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | DRM / DRM+ audio transport | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
 
 <details>
 <summary>Profile support notes</summary>
 
-No listed encoder implements AAC Main, AAC SSR or USAC/xHE-AAC by default, and no listed decoder implements AAC SSR or ER-LC/ER-LTP, so those rows are omitted. FAAC encodes USAC/xHE-AAC only when built with `encoder-usac`, which is off by default. FAAD3 does not decode Main, SSR, LTP, ER or DRM streams. SBR and PS extend the LC core to HE-AAC v1 and v2.
+No listed encoder implements AAC Main, AAC SSR or xHE-AAC (USAC) by default, and no listed decoder implements AAC SSR or ER-LC/ER-LTP, so those rows are omitted. FAAC encodes xHE-AAC (USAC) only when built with `encoder-usac`, which is off by default. FAAD3 does not decode Main, SSR, LTP, ER or DRM streams. SBR and PS extend the LC core to HE-AAC v1 and v2.
 
 FAAC encodes HE-AAC v2 only when built with `encoder-ps`, which is off by default. FAAD decodes HE-AAC v2 in its default build; PS support can be disabled at build time. FFmpeg ELD and USAC support depends on its build.
 
@@ -151,7 +151,7 @@ Check the license shipped with the exact version you use.
 | AAC-LC | The foundational patents have expired. |
 | HE-AAC v1 | The foundational patents, including Spectral Band Replication (SBR), have expired. |
 | HE-AAC v2 | Adds **Parametric Stereo**; associated patents expire in 2030. |
-| xHE-AAC | Covered by the Via LA AAC program: its patents were added to the program at no extra cost to licensees. They have not expired — the latest observed USAC and uniDRC families run to 2032–2034 — so encoder and decoder products pay per-unit fees until then. |
+| xHE-AAC | Covered by the Via LA AAC program: its patents were added to the program at no extra cost to licensees. They have not expired — the latest observed USAC and uniDRC families run to 2034 — so encoder and decoder products pay per-unit fees until then. |
 | MP3 | Fraunhofer and Technicolor ended their [MP3 licensing program in April 2017](https://www.engadget.com/2017/05/12/mp3-is-dead-long-live-aac/) as the patents expired. |
 | Opus | Royalty-free patent licenses accompany the [reference implementation](https://www.opus-codec.org/license/). |
 | FLAC | Xiph.Org describes [FLAC as royalty-free](https://xiph.org/flac/). |

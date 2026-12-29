@@ -8,23 +8,22 @@ const metrics = [
     title: 'ESP32-S3 benchmark',
     value: '2–13×',
     unit: 'faster than real time',
-    summary: 'AAC-LC, HE-AAC v1 and v2, encode and decode, on an ESP32-S3.',
+    summary: 'AAC-LC, HE-AAC v1, v2 and xHE-AAC, encode and decode, on an ESP32-S3.',
     rows: [] as { name: string; value: number; label: string; tone: string }[],
     note: 'Relative to real time · higher is better'
   },
   {
     icon: 'sliders',
     title: 'Build only what you need',
-    value: 'From 29 KB',
+    value: 'From 35 KB',
     unit: 'of flash',
-    summary: 'Drop HE-AAC, DAB, or DRC at build time. Flash for the same library, measured on ESP32-S3.',
+    summary: 'Drop HE-AAC, xHE-AAC, DAB, or DRC at build time. Flash for FAAD and FAAC, measured on ESP32-S3.',
     rows: [
-      { name: 'FAAD AAC-LC only', value: 28.8 / 80 * 100, label: '28.8 KB', tone: 'decode' },
-      { name: 'FAAD + HE-AAC v1', value: 57.2 / 80 * 100, label: '57.2 KB', tone: 'decode' },
-      { name: 'FAAD defaults (+ HE-AAC v2)', value: 76.7 / 80 * 100, label: '76.7 KB', tone: 'decode' },
-      { name: 'FAAC AAC-LC only', value: 37.4 / 80 * 100, label: '37.4 KB', tone: 'encode' },
-      { name: 'FAAC + HE-AAC v1 (default)', value: 47.4 / 80 * 100, label: '47.4 KB', tone: 'encode' },
-      { name: 'FAAC + HE-AAC v2', value: 57.4 / 80 * 100, label: '57.4 KB', tone: 'encode' }
+      { name: 'FAAD AAC-LC only', value: 34.8 / 170 * 100, label: '34.8 KB', tone: 'decode' },
+      { name: 'FAAD + HE-AAC v1', value: 62.5 / 170 * 100, label: '62.5 KB', tone: 'decode' },
+      { name: 'FAAC defaults, LC + HE-AAC v1', value: 57.4 / 170 * 100, label: '57.4 KB', tone: 'encode' },
+      { name: 'FAAC + xHE-AAC', value: 128.3 / 170 * 100, label: '128.3 KB', tone: 'encode' },
+      { name: 'FAAD defaults, incl. xHE-AAC', value: 165.7 / 170 * 100, label: '165.7 KB', tone: 'decode' }
     ],
     note: 'Code + constants + initialized data, two channels · lower is better'
   }
@@ -49,7 +48,8 @@ const devices: { name: string; note: string; rows: { profile: string; decode: Sp
     rows: [
       { profile: 'AAC-LC', decode: { value: 11.1, label: '9.3–12.9×' }, encode: { value: 7.5, label: '4.6–10.4×' } },
       { profile: 'HE-AAC v1', decode: { value: 4.5, label: '4.2–4.8×' }, encode: { value: 5.9, label: '4.7–7.1×' } },
-      { profile: 'HE-AAC v2', decode: { value: 4.55, label: '4.3–4.8×' }, encode: { value: 2, label: '~2×' } }
+      { profile: 'HE-AAC v2', decode: { value: 4.55, label: '4.3–4.8×' }, encode: { value: 2, label: '~2×' } },
+      { profile: 'xHE-AAC', decode: { value: 2.3, label: '2.3–9.5×' }, encode: { value: 3.9, label: '1.5–8.6×' } }
     ]
   },
   {
@@ -57,15 +57,17 @@ const devices: { name: string; note: string; rows: { profile: string; decode: Sp
     rows: [
       { profile: 'AAC-LC', decode: { value: 10.4, label: '8.6–12.2×' }, encode: { value: 6, label: '4.0–7.9×' } },
       { profile: 'HE-AAC v1', decode: { value: 3.9, label: '3.6–4.2×' }, encode: { value: 2.8, label: '2.8×+' } },
-      { profile: 'HE-AAC v2', decode: no, encode: no }
+      { profile: 'HE-AAC v2', decode: no, encode: no },
+      { profile: 'xHE-AAC', decode: { value: 2.2, label: '2.0–8×' }, encode: { value: 2.8, label: '1.4–5.8×' } }
     ]
   },
   {
-    name: 'ESP32-C6', note: '160 MHz · no FPU · Helix decode',
+    name: 'ESP32-C6', note: '160 MHz · no FPU · Helix for HE-AAC',
     rows: [
       { profile: 'AAC-LC', decode: { value: 9.35, label: '6.5–12.2×' }, encode: { value: 0.5, label: '0.38–0.60×' } },
       { profile: 'HE-AAC v1', decode: { value: 2.45, label: '2.3–2.6×' }, encode: { value: 0.23, label: '0.22–0.24×' } },
-      { profile: 'HE-AAC v2', decode: no, encode: { value: 0.1, label: '~0.1×' } }
+      { profile: 'HE-AAC v2', decode: no, encode: { value: 0.1, label: '~0.1×' } },
+      { profile: 'xHE-AAC', decode: { value: 3.1, label: '3.1× (speech)' }, encode: { value: 0.1, label: '~0.1×' } }
     ]
   }
 ]

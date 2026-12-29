@@ -27,7 +27,7 @@ features:
     linkText: "Compare encoding speed"
   - icon: "<i class=\"fa-solid fa-sliders feature-icon feature-icon--blue\" aria-hidden=\"true\"></i>"
     title: "Build only what you need"
-    details: "Switch off HE-AAC, DAB, DRC, or extra channels at build time, or move the lookup tables into flash and give back nearly all static RAM. On ESP32 the decoder builds from 29 KB and the encoder from 37 KB of flash."
+    details: "Switch off HE-AAC, xHE-AAC, DAB, DRC, or channels at build time; on ESP32 the decoder builds from 35 KB of flash."
     link: "/docs/esp32-aac#trim-the-build"
     linkText: "See build options"
   - icon: "<i class=\"fa-solid fa-headphones feature-icon feature-icon--violet\" aria-hidden=\"true\"></i>"
@@ -56,7 +56,7 @@ FAAC encodes 3.9× faster than FDK-AAC, and FAAD3 decodes 2.5× faster. FAAD3 al
 
 ### Build only what you need {data-icon="sliders"}
 
-Every feature is a build option: HE-AAC (SBR), HE-AAC v2 (PS), DAB frames, dynamic range control, and channel count. Switch off what you don't use and the flash cost drops with it. See [Trim the build](/docs/esp32-aac#trim-the-build) for every switch. In the default build, FAAC and FAAD3 together are under a third of the size of FDK-AAC ([whole-library comparison](/docs/aac-benchmark#aac-library-size-faac-and-faad3-vs-fdk-aac)).
+Every feature is a build option: HE-AAC (SBR), HE-AAC v2 (PS), xHE-AAC (USAC), DAB frames, dynamic range control, and channel count. Switch off what you don't use and the flash cost drops with it. See [Trim the build](/docs/esp32-aac#trim-the-build) for every switch. In the default build, FAAC and FAAD3 together are under a third of the size of FDK-AAC ([whole-library comparison](/docs/aac-benchmark#aac-library-size-faac-and-faad3-vs-fdk-aac)).
 
 <Esp32Showcase view="build" />
 

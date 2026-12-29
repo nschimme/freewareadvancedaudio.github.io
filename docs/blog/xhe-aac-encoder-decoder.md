@@ -1,12 +1,12 @@
 ---
-title: "Open-source xHE-AAC: FAAC encodes it, FAAD3 decodes it"
+title: "FAAC 3.2 adds xHE-AAC encoding; FAAD3 decodes it"
 date: 2026-12-29
-description: "FAAC adds an xHE-AAC (USAC) encoder and FAAD3 decodes it by default: the only open-source pair that does both. Low-bitrate quality numbers, ESP32 real-time figures, build flags and patents."
+description: "FAAC 3.2 release: libfaac gains an xHE-AAC (USAC) encoder and FAAD3 decodes it by default — the only open-source pair that does both. Low-bitrate quality numbers, ESP32 real-time figures, build flags and patents."
 ---
 
-# Open-source xHE-AAC: FAAC encodes it, FAAD3 decodes it
+# FAAC 3.2 adds xHE-AAC encoding; FAAD3 decodes it
 
-xHE-AAC (the USAC object type) is the AAC family's low-bitrate profile: one core for speech and music, mandatory dynamic range control, useful stereo from 12 kbps. Until now open source could only do half of it. [exhale](https://gitlab.com/ecodis/exhale) encodes but does not decode; FFmpeg, FDK-AAC and Apple decode but do not encode (FFmpeg's native decoder drops frames that the others play). FAAC now ships both halves from one library pair: libfaac encodes xHE-AAC when built with `-Dencoder-usac=true` (`faac --object-type xhe-aac`), and libfaad3 decodes it in every default build (`decoder-usac` is on).
+xHE-AAC (the USAC object type) is the AAC family's low-bitrate profile: one core for speech and music, mandatory dynamic range control, useful stereo from 12 kbps. Until now open source could only do half of it. [exhale](https://gitlab.com/ecodis/exhale) encodes but does not decode; FFmpeg, FDK-AAC and Apple decode but do not encode (FFmpeg's native decoder drops frames that the others play). FAAC 3.2 ships both halves from one library pair: libfaac encodes xHE-AAC when built with `-Dencoder-usac=true` (`faac --object-type xhe-aac`), and libfaad3 decodes it in every default build (`decoder-usac` is on).
 
 ## How it scores
 
@@ -26,7 +26,7 @@ One pair, one license, encoder and decoder that round-trip each other's streams 
 
 ## Patents
 
-xHE-AAC is not patent-free. Via Licensing Alliance's [AAC program](https://www.via-la.com/licensing-programs/aac/) covers xHE-AAC at no extra cost to licensees, and those patents have not expired: the latest observed USAC and uniDRC families run to 2032–2034. Products that encode or decode xHE-AAC need a license until then; AAC-LC and HE-AAC v1 patents remain expired. See [patent status](/docs/comparison#patent-status-by-aac-profile).
+xHE-AAC is not patent-free. Via Licensing Alliance's [AAC program](https://www.via-la.com/licensing-programs/aac/) covers xHE-AAC at no extra cost to licensees, and those patents have not expired: the latest observed USAC and uniDRC families run to 2034. Products that encode or decode xHE-AAC need a license until then; AAC-LC and HE-AAC v1 patents remain expired. See [patent status](/docs/comparison#patent-status-by-aac-profile).
 
 ## Try it
 
