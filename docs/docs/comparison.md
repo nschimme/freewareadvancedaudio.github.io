@@ -24,7 +24,7 @@ The FAAC project wrote this page and ran the [benchmark](/docs/aac-benchmark) it
 **Software license and patents are separate questions.** The LGPL covers copyright, not patents. See [patent status](#patent-status-by-aac-profile).
 
 - **Encoding for a patent-averse product:** use AAC-LC or HE-AAC v1 (FAAC is LGPL v2.1+), Opus or FLAC. Skip HE-AAC v2 until its patents expire in 2030, and skip xHE-AAC.
-- **Decoding:** FAAD3 can drop Parametric Stereo at build time (`-Ddecoder-ps=false`). HE-AAC v2 streams then play as mono ([build options](/docs/esp32-aac#trim-the-build)).
+- **Decoding:** FAAD3 can drop features at build time for patent-averse products: `-Ddecoder-usac=false` removes xHE-AAC (USAC) decoding entirely, and `-Ddecoder-ps=false` drops Parametric Stereo so HE-AAC v2 streams play as mono ([build options](/docs/esp32-aac#trim-the-build)).
 
 ## AAC encoder and decoder choices {data-icon="music"}
 

@@ -2,14 +2,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-labelledby="ttl dsc">
   <title id="ttl">How the AAC profiles stack, and which to pick</title>
   <desc id="dsc">HE-AAC v1 and v2 are AAC-LC with SBR and PS sidecars bolted on top. USAC, also called xHE-AAC, keeps the same tools plus a speech core and dynamic range control inside one core, and its auto mode is internal to the encoder. Below: AAC-LC wins at 128 kbps and up where profiles converge, HE-AAC v1 at 16-96 kbps, HE-AAC v2 at 16-24 kbps, xHE-AAC at 12-64 kbps for speech or mixed content.</desc>
-  <style>
-    .t { font: 600 15px system-ui, sans-serif; fill: currentColor; }
-    .s { font: 400 12.5px system-ui, sans-serif; fill: currentColor; opacity: .75; }
-    .h { font: 700 13px system-ui, sans-serif; fill: currentColor; }
-    .b { fill: none; stroke: currentColor; stroke-opacity: .55; stroke-width: 1.5; }
-    .f { fill: currentColor; opacity: .07; }
-    .c { stroke: currentColor; stroke-opacity: .35; stroke-width: 1; fill: none; }
-  </style>
 
   <text class="h" x="60" y="30">Sidecar profiles: tools bolted onto an AAC-LC core</text>
   <rect class="f b" x="60" y="46" width="210" height="52" rx="8"/>
@@ -57,3 +49,12 @@
   <text class="s" x="60" y="480">12–64 kbps, speech or mixed: xHE-AAC — speech core and DRC; the auto choice is inside the encoder.</text>
 </svg>
 </template>
+
+<style scoped>
+.t { font: 600 15px system-ui, sans-serif; fill: currentColor; }
+.s { font: 400 12.5px system-ui, sans-serif; fill: currentColor; opacity: .75; }
+.h { font: 700 13px system-ui, sans-serif; fill: currentColor; }
+.b { fill: none; stroke: currentColor; stroke-opacity: .55; stroke-width: 1.5; }
+.f { fill: currentColor; opacity: .07; }
+.c { stroke: currentColor; stroke-opacity: .35; stroke-width: 1; fill: none; }
+</style>
