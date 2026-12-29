@@ -8,11 +8,7 @@ description: "FAAC 3.2 release: libfaac gains an xHE-AAC (USAC) encoder and FAAD
 
 **The first open-source encoder and decoder for xHE-AAC — useful stereo from 12 kbps, in real time on a $4 microcontroller.**
 
-| 12 kbps | 3.94 MOS | 2.0–9.6× | LGPL v2.1+ |
-| :---: | :---: | :---: | :---: |
-| useful stereo | stereo 24 kbps, beats HE-AAC v2 | decode real time, no PSRAM | one library pair, one license |
-
-Need good audio at 12–64 kbps — speech, podcasts, weak links — and the ability to play it back from open-source code? Until now that was half-served: [exhale](https://gitlab.com/ecodis/exhale) encodes xHE-AAC but does not decode; FFmpeg, FDK-AAC and Apple decode but do not encode (FFmpeg's native decoder drops frames that the others play). FAAC 3.2 closes both halves in one library pair: libfaac encodes, libfaad3 decodes.
+Need good audio at 12–64 kbps — speech, podcasts, weak links — and open-source code to play it back? Until now that was half-served. FAAC 3.2 closes both halves in one library pair: libfaac encodes xHE-AAC, libfaad3 decodes it.
 
 ## What you get
 
@@ -34,7 +30,7 @@ Matched-bitrate benchmark, objective scores ([method](/docs/aac-benchmark)):
 | 64 kbps | **4.67** | HE-AAC v1 | 4.57 |
 | 128 kbps | converges | AAC-LC | 4.87 |
 
-xHE-AAC's win is 12–64 kbps; at 128 kbps and up there is nothing left to give. Mono speech 16–32 kbps: xHE-AAC leads AAC-LC by 0.13–0.34 MOS, and it beats every other encoder's best profile at each stereo rung (3.94 vs 3.60 at 24 kbps). Encode costs about 2–3× LC's time but stays far above real time on the test host (100–290×).
+Mono speech 16–32 kbps: xHE-AAC leads AAC-LC by 0.13–0.34 MOS, and it beats every other encoder's best profile at each stereo rung (3.94 vs 3.60 at 24 kbps). Encode costs about 2–3× LC's time but stays far above real time on the test host (100–290×).
 
 ## Why this pair
 
@@ -50,8 +46,7 @@ xHE-AAC is not patent-free. Via Licensing Alliance's [AAC program](https://www.v
 
 ## Also new since 3.1.2
 
-- **MPEG-D DRC for xHE-AAC, both ends.** FAAC applies uniDRC when built with `-Dencoder-unidrc=true` (off by default); FAAD3 reads and applies DRC by default (`decoder-unidrc`), and the stats build reports xHE-AAC and DRC activity per stream.
-- **A speech mode for the xHE core**, so the 16 kHz speech core is a first-class choice rather than a side effect of the bitrate.
+- **MPEG-D DRC for xHE-AAC, both ends.** FAAC writes uniDRC gains on request; FAAD3 applies them by default, and the stats build reports DRC activity per stream.
 - **5.1.2 in both directions.** FAAC encodes 5.1.2 with two top front speakers to MP4; FAAD3 decodes it, where it refused such files. Low-channel builds now play 5.1 and 7.1 mixed down (`--downmix`, new `decoder-downmix` option) instead of refusing.
 - **Less memory, less time.** The stereo encoder at 48 kHz takes 66 instead of 90 KiB for AAC-LC and 80 instead of 141 for HE-AAC (82 with v2 instead of 183); HE-AAC v2 encodes about 30% faster on an ESP32-S3; lookup tables give back 9 KB (FAAD) and 2 KB (FAAC) of static RAM, and `-Dconst-tables=true` trades flash for RAM on microcontrollers.
 - **HE-AAC sounds closer to the standard.** SBR envelopes start at the attack, high-band gains are smoothed per time slot as the spec asks, and lost or damaged frames are concealed instead of bursting the treble — the case radio reception produces.
@@ -66,4 +61,4 @@ faac --object-type xhe-aac -b 24 input.wav -o output.m4a
 faad -o output.wav output.m4a        # FAAD3, default build
 ```
 
-The encoder flag is opt-in on purpose: a default build stays small. The decoder needs no flag. xHE-AAC is the last AAC profile open source could not close — close it with us. For where each profile wins, see the [codec comparison](/docs/comparison); for microcontroller budgets, [AAC on ESP32](/docs/esp32-aac).
+xHE-AAC is the last AAC profile open source could not close — close it with us. For where each profile wins, see the [codec comparison](/docs/comparison); for microcontroller budgets, [AAC on ESP32](/docs/esp32-aac).
