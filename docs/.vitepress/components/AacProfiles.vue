@@ -1,7 +1,7 @@
 <template>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-labelledby="ttl dsc" style="width:100%;height:auto">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 540" role="img" aria-labelledby="ttl dsc" style="width:100%;height:auto">
   <title id="ttl">How the AAC profiles stack, and which to pick</title>
-  <desc id="dsc">HE-AAC v1 and v2 are AAC-LC with SBR and PS sidecars bolted on top. USAC, also called xHE-AAC, keeps the same tools plus a speech core and dynamic range control inside one core, and its auto mode is internal to the encoder. Below: AAC-LC wins at 128 kbps and up where profiles converge, HE-AAC v1 at 16-96 kbps, HE-AAC v2 at 16-24 kbps, xHE-AAC at 12-64 kbps for speech or mixed content.</desc>
+  <desc id="dsc">HE-AAC v1 and v2 are AAC-LC with SBR and PS sidecars bolted on top. USAC, also called xHE-AAC, keeps the same tools plus a speech core and dynamic range control inside one core, and its auto mode is internal to the encoder. Below: AAC-LC wins at 128 kbps and up where profiles converge, HE-AAC v1 at 16-96 kbps, HE-AAC v2 at 16-24 kbps, xHE-AAC at 12-64 kbps for speech or mixed content. The bottom strip maps each profile onto the bitrate axis: the ranges overlap and the profiles converge above 128 kbps.</desc>
 
   <text class="h" x="60" y="30">Sidecar profiles: tools bolted onto an AAC-LC core</text>
   <rect class="f b" x="60" y="46" width="210" height="52" rx="8"/>
@@ -42,11 +42,21 @@
   <text class="s" x="730" y="318">the encoder switches</text>
   <text class="s" x="730" y="336">core per frame.</text>
 
-  <text class="h" x="60" y="398">Which one, and why</text>
-  <text class="s" x="60" y="420">128 kbps and up: AAC-LC — above the crossover the profiles converge, the core is enough.</text>
-  <text class="s" x="60" y="440">16–96 kbps: HE-AAC v1 — SBR buys bandwidth the core cannot reach.</text>
-  <text class="s" x="60" y="460">16–24 kbps: HE-AAC v2 — PS makes stereo affordable at the same rate.</text>
-  <text class="s" x="60" y="480">12–64 kbps, speech or mixed: xHE-AAC — speech core and DRC; the auto choice is inside the encoder.</text>
+  <text class="h" x="60" y="398">Where each wins (stereo, 48 kHz)</text>
+  <text class="t" x="60" y="426">xHE-AAC</text>
+  <rect class="f b" x="170" y="414" width="331" height="16" rx="8"/>
+  <text class="t" x="60" y="450">HE-AAC v2</text>
+  <rect class="f b" x="227" y="438" width="80" height="16" rx="8"/>
+  <text class="t" x="60" y="474">HE-AAC v1</text>
+  <rect class="f b" x="227" y="462" width="355" height="16" rx="8"/>
+  <text class="t" x="60" y="498">AAC-LC</text>
+  <rect class="f b" x="639" y="486" width="181" height="16" rx="8"/>
+  <path class="c" d="M170 512h650"/>
+  <text class="s" x="170" y="530" text-anchor="start">12</text>
+  <text class="s" x="307" y="530" text-anchor="middle">24</text>
+  <text class="s" x="501" y="530" text-anchor="middle">64</text>
+  <text class="s" x="639" y="530" text-anchor="middle">128</text>
+  <text class="s" x="820" y="530" text-anchor="end">320 kbps</text>
 </svg>
 </template>
 
