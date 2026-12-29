@@ -14,17 +14,11 @@ Need good audio at 12–64 kbps — speech, podcasts, weak links — and open-so
 
 | Capability | How | Notes |
 | :--- | :--- | :--- |
-| Encode xHE-AAC (USAC) | `meson setup -Dencoder-usac=true`, then `faac --object-type xhe-aac` | opt-in, so the default build stays small |
+| Encode xHE-AAC (USAC) | build with `-Dencoder-usac=true` | opt-in, so the default build stays small; commands below |
 | Decode xHE-AAC | FAAD3 default build (`decoder-usac` on) | no flag needed |
 | Round-trip your own streams | FAAC encodes, FAAD3 decodes | one pair, one license (LGPL v2.1+) |
 | Run in real time without PSRAM | ESP32-S3 and classic ESP32 | decode 2.0–9.6× real time, encode 1.5–8.6× ([details](/docs/esp32-aac#xhe-aac)) |
 | Use the speech core and DRC | speech mode; `-Dencoder-unidrc=true` to write DRC, `decoder-unidrc` on to apply | 16 kHz mono speech is first-class |
-
-```
-meson setup build -Dencoder-usac=true
-faac --object-type xhe-aac -b 24 input.wav -o output.m4a
-faad -o output.wav output.m4a        # FAAD3, default build
-```
 
 ## Better audio where it matters: 12–64 kbps
 
@@ -58,5 +52,13 @@ xHE-AAC is not patent-free. Via Licensing Alliance's [AAC program](https://www.v
 - **HE-AAC sounds closer to the standard.** SBR envelopes start at the attack, high-band gains are smoothed per time slot as the spec asks, and lost or damaged frames are concealed instead of bursting the treble — the case radio reception produces.
 - **libfaam fixes:** tags of a file that was cut short can be edited, and chapter edits now build the same way for size and speed.
 - **Build robustness:** every source compiles in every build configuration — mono whole-tree builds guard the PS and stereo hooks — and long blocks with short transition slopes are windowed in one pass.
+
+## Try it
+
+```
+meson setup build -Dencoder-usac=true
+faac --object-type xhe-aac -b 24 input.wav -o output.m4a
+faad -o output.wav output.m4a        # FAAD3, default build
+```
 
 xHE-AAC is the last AAC profile open source could not close — close it with us. For where each profile wins, see the [codec comparison](/docs/comparison); for microcontroller budgets, [AAC on ESP32](/docs/esp32-aac).
