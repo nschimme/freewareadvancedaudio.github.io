@@ -39,7 +39,7 @@ The FAAC project wrote this page and ran the [benchmark](/docs/aac-benchmark) it
 
 Profiles are not a quality ladder; each wins in a range. At 48 kHz stereo, HE-AAC v2 leads at 16–24 kbps, xHE-AAC leads at 24–64 kbps, and above 128 kbps the profiles converge; crossovers vary by encoder, sample rate and content. Exact scores, method and caveats: the [benchmark](/docs/aac-benchmark).
 
-![How the AAC profiles stack and which to pick: HE-AAC v1 and v2 add SBR and PS sidecars to an AAC-LC core, while USAC (xHE-AAC) keeps the same tools plus a speech core and uniDRC inside one core; AAC-LC wins at 128 kbps and up, HE-AAC v1 at 16-96 kbps, HE-AAC v2 at 16-24 kbps, xHE-AAC at 12-64 kbps](/img/aac-profiles.svg)
+<AacProfiles />
 
 Test your own audio with the [browser converter](/playground) or the [listening guide](/docs/listening).
 
@@ -52,7 +52,7 @@ Test your own audio with the [browser converter](/playground) or the [listening 
 | A terminal | **`faac`** ([CLI guide](/docs/faac-cli)), FFmpeg, or **[qaac](https://github.com/nu774/qaac)** (also encodes ALAC; needs Apple's libraries for AAC). No install: the [browser converter](/playground). |
 | An Apple-platform app | **AudioToolbox** |
 | Low-delay AAC (LD, ELD) | **FDK-AAC** or Apple. Not FAAC. |
-| xHE-AAC (USAC) | **[FAAC](/docs/faac)** with a build made with `encoder-usac`. [Patent restrictions](#patent-status-by-aac-profile) apply. |
+| xHE-AAC (USAC) | **[FAAC](/docs/faac)** with a build made with `encoder-usac`, or **[exhale](https://gitlab.com/ecodis/exhale)** (open source, encode only; no decoder). [Patent restrictions](#patent-status-by-aac-profile) apply. |
 
 ### Which AAC decoder? {#aac-decoder-choices}
 
@@ -87,16 +87,16 @@ Support can depend on the specific build. Rows where no listed implementation ha
 
 ### AAC encoders {#aac-encoders}
 
-| Profile or extension | [FAAC](/docs/faac) | FFmpeg native | [FDK-AAC](https://github.com/mstorsjo/fdk-aac) | [Apple AudioToolbox](https://developer.apple.com/documentation/audiotoolbox) |
-| :--- | :---: | :---: | :---: | :---: |
-| AAC-LC | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
-| AAC-LTP | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
-| HE-AAC v1 (SBR) | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
-| HE-AAC v2 (SBR + PS) | <span class="cmp-partial" title="Requires a build with encoder-ps; off by default">†</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
-| xHE-AAC (USAC) | <span class="cmp-partial" title="Requires a build with encoder-usac; off by default">†</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
-| AAC-LD | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
-| AAC-ELD (optionally with SBR) | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
-| DRM / DRM+ audio framing | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> |
+| Profile or extension | [FAAC](/docs/faac) | FFmpeg native | [FDK-AAC](https://github.com/mstorsjo/fdk-aac) | [Apple AudioToolbox](https://developer.apple.com/documentation/audiotoolbox) | [exhale](https://gitlab.com/ecodis/exhale) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| AAC-LC | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span>  <span class="cmp-no">—</span> |
+| AAC-LTP | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span>  <span class="cmp-no">—</span> |
+| HE-AAC v1 (SBR) | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span>  <span class="cmp-no">—</span> |
+| HE-AAC v2 (SBR + PS) | <span class="cmp-partial" title="Requires a build with encoder-ps; off by default">†</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span>  <span class="cmp-no">—</span> |
+| xHE-AAC (USAC) | <span class="cmp-partial" title="Requires a build with encoder-usac; off by default">†</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span>  <span class="cmp-yes">✓</span> |
+| AAC-LD | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span>  <span class="cmp-no">—</span> |
+| AAC-ELD (optionally with SBR) | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span>  <span class="cmp-no">—</span> |
+| DRM / DRM+ audio framing | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span>  <span class="cmp-no">—</span> |
 
 FFmpeg builds can also include FDK-AAC or Apple AudioToolbox encoders ([FFmpeg encoder documentation](https://ffmpeg.org/ffmpeg-codecs.html#Audio-Encoders)). [qaac](https://github.com/nu774/qaac)'s AAC output on Windows comes from Apple's AudioToolbox and follows the Apple column.
 
@@ -104,20 +104,20 @@ FFmpeg builds can also include FDK-AAC or Apple AudioToolbox encoders ([FFmpeg e
 
 | Profile or extension | [FAAD](/docs/faad) | FFmpeg native | [FDK-AAC](https://github.com/mstorsjo/fdk-aac) | [Helix](https://github.com/earlephilhower/ESP8266Audio/blob/master/src/libhelix-aac/aacdec.c) | [Apple AudioToolbox](https://developer.apple.com/documentation/audiotoolbox) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| AAC-LC | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
+| AAC-LC | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span>  <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC Main | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
-| AAC-LTP | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
+| AAC-LTP | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span>  <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
 | HE-AAC v1 (SBR) | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> |
 | HE-AAC v2 (SBR + PS) | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC-LD | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC-ELD | <span class="cmp-no">—</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
-| xHE-AAC (USAC) | <span class="cmp-yes">✓</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
+| xHE-AAC (USAC) | <span class="cmp-yes">✓</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes" title="USAC decode ships in the AOSP build of FDK-AAC; no FDK-AAC build encodes USAC">*</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | DRM / DRM+ audio transport | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
 
 <details>
 <summary>Profile support notes</summary>
 
-No listed encoder implements AAC Main, AAC SSR or xHE-AAC (USAC) by default, and no listed decoder implements AAC SSR or ER-LC/ER-LTP, so those rows are omitted. FAAC encodes xHE-AAC (USAC) only when built with `encoder-usac`, which is off by default. FAAD3 does not decode Main, SSR, LTP, ER or DRM streams. SBR and PS extend the LC core to HE-AAC v1 and v2.
+No listed encoder implements AAC Main, AAC SSR or xHE-AAC (USAC) by default, and no listed decoder implements AAC SSR or ER-LC/ER-LTP, so those rows are omitted. exhale encodes xHE-AAC (USAC) only and has no decoder. FDK-AAC's xHE-AAC (USAC) decode (*) ships in the AOSP build; no FDK-AAC build encodes USAC. FAAC encodes xHE-AAC (USAC) only when built with `encoder-usac`, which is off by default. FAAD3 does not decode Main, SSR, LTP, ER or DRM streams. SBR and PS extend the LC core to HE-AAC v1 and v2.
 
 FAAC encodes HE-AAC v2 only when built with `encoder-ps`, which is off by default. FAAD decodes HE-AAC v2 in its default build; PS support can be disabled at build time. FFmpeg ELD and USAC support depends on its build.
 

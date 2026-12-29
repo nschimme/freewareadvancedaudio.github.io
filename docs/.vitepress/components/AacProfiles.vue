@@ -1,9 +1,8 @@
+<template>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" role="img" aria-labelledby="ttl dsc">
   <title id="ttl">How the AAC profiles stack, and which to pick</title>
   <desc id="dsc">HE-AAC v1 and v2 are AAC-LC with SBR and PS sidecars bolted on top. USAC, also called xHE-AAC, keeps the same tools plus a speech core and dynamic range control inside one core, and its auto mode is internal to the encoder. Below: AAC-LC wins at 128 kbps and up where profiles converge, HE-AAC v1 at 16-96 kbps, HE-AAC v2 at 16-24 kbps, xHE-AAC at 12-64 kbps for speech or mixed content.</desc>
   <style>
-    :root { color: #1f2328; }
-    @media (prefers-color-scheme: dark) { :root { color: #c9d1d9; } }
     .t { font: 600 15px system-ui, sans-serif; fill: currentColor; }
     .s { font: 400 12.5px system-ui, sans-serif; fill: currentColor; opacity: .75; }
     .h { font: 700 13px system-ui, sans-serif; fill: currentColor; }
@@ -57,3 +56,4 @@
   <text class="s" x="60" y="460">16–24 kbps: HE-AAC v2 — PS makes stereo affordable at the same rate.</text>
   <text class="s" x="60" y="480">12–64 kbps, speech or mixed: xHE-AAC — speech core and DRC; the auto choice is inside the encoder.</text>
 </svg>
+</template>
