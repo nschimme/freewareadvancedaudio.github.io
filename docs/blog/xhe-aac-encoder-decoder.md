@@ -6,9 +6,15 @@ description: "FAAC 3.2 release: libfaac gains an xHE-AAC (USAC) encoder and FAAD
 
 # FAAC 3.2: open-source xHE-AAC
 
+**The first open-source encoder and decoder for xHE-AAC — useful stereo from 12 kbps, in real time on a $4 microcontroller.**
+
+| 12 kbps | 3.94 MOS | 2.0–9.6× | LGPL v2.1+ |
+| :---: | :---: | :---: | :---: |
+| useful stereo | stereo 24 kbps, beats HE-AAC v2 | decode real time, no PSRAM | one library pair, one license |
+
 Need good audio at 12–64 kbps — speech, podcasts, weak links — and the ability to play it back from open-source code? Until now that was half-served: [exhale](https://gitlab.com/ecodis/exhale) encodes xHE-AAC but does not decode; FFmpeg, FDK-AAC and Apple decode but do not encode (FFmpeg's native decoder drops frames that the others play). FAAC 3.2 closes both halves in one library pair: libfaac encodes, libfaad3 decodes.
 
-## What you can do now
+## What you get
 
 | Capability | How | Notes |
 | :--- | :--- | :--- |
@@ -18,7 +24,7 @@ Need good audio at 12–64 kbps — speech, podcasts, weak links — and the abi
 | Run in real time without PSRAM | ESP32-S3 and classic ESP32 | decode 2.0–9.6× real time, encode 1.5–8.6× ([details](/docs/esp32-aac#xhe-aac)) |
 | Use the speech core and DRC | speech mode; `-Dencoder-unidrc=true` to write DRC, `decoder-unidrc` on to apply | 16 kHz mono speech is first-class |
 
-## How it scores at low bitrates
+## Better audio where it matters: 12–64 kbps
 
 Matched-bitrate benchmark, objective scores ([method](/docs/aac-benchmark)):
 
@@ -30,7 +36,7 @@ Matched-bitrate benchmark, objective scores ([method](/docs/aac-benchmark)):
 
 Above 128 kbps the profiles level out, as they should. Encode costs about 2–3× LC's time but stays far above real time on the test host (100–290×).
 
-## Why not the others
+## Why this pair
 
 | Option | Gap |
 | :--- | :--- |
@@ -60,4 +66,4 @@ faac --object-type xhe-aac -b 24 input.wav -o output.m4a
 faad -o output.wav output.m4a        # FAAD3, default build
 ```
 
-The encoder flag is opt-in on purpose: a default build stays small. The decoder needs no flag. For where each profile wins, see the [codec comparison](/docs/comparison); for microcontroller budgets, [AAC on ESP32](/docs/esp32-aac).
+The encoder flag is opt-in on purpose: a default build stays small. The decoder needs no flag. xHE-AAC is the last AAC profile open source could not close — close it with us. For where each profile wins, see the [codec comparison](/docs/comparison); for microcontroller budgets, [AAC on ESP32](/docs/esp32-aac).
