@@ -111,7 +111,7 @@ FFmpeg builds can also include FDK-AAC or Apple AudioToolbox encoders ([FFmpeg e
 | HE-AAC v2 (SBR + PS) | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC-LD | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC-ELD | <span class="cmp-no">—</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
-| xHE-AAC (USAC) | <span class="cmp-yes">✓</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-partial" title="Build-dependent: AOSP external/aac decodes USAC in libAACdec and encodes via the xhe-aac library; the upstream FDK-AAC tree has no USAC">†</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
+| xHE-AAC (USAC) | <span class="cmp-yes">✓</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-partial" title="Build-dependent: AOSP external/aac decodes USAC in libAACdec; the upstream FDK-AAC tree has no USAC decoder">†</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | DRM / DRM+ audio transport | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
 
 <details>
