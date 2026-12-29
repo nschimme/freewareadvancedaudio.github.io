@@ -39,7 +39,7 @@ Mono speech 16–32 kbps: xHE-AAC leads AAC-LC by 0.13–0.34 MOS, and it beats 
 | exhale | encoder-only; pairing it with FAAD3 means two codebases and two projects |
 | FFmpeg | decodes USAC only in some builds and drops frames when it does; native encoder is LC-only |
 | FDK-AAC and Apple | USAC lives in the AOSP fork, not the upstream FDK-AAC tree, and FDK's license grants no patent rights; Apple is closed-source |
-| Android's external/aac | has both halves, but as an Android-internal library, not a drop-in pair |
+| Android's external/aac | has both halves (the `xhe-aac/` encoder and libAACdec's USAC decoder), but no CLI, builds only inside the AOSP tree, and ships under a Fraunhofer license — not a drop-in pair |
 
 ## Patents
 
