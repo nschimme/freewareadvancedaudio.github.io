@@ -6,6 +6,7 @@ import Esp32Showcase from '../components/Esp32Showcase.vue'
 import BlogList from '../components/BlogList.vue'
 import PostDate from '../components/PostDate.vue'
 import PostNav from '../components/PostNav.vue'
+import AacProfiles from '../components/AacProfiles.vue'
 import './custom.css'
 
 import { h } from 'vue'
@@ -25,5 +26,6 @@ export default {
     app.component('BenchmarkShowcase', BenchmarkShowcase)
     app.component('Esp32Showcase', Esp32Showcase)
     app.component('BlogList', BlogList)
+    app.component('AacProfiles', AacProfiles)
   }
 }
