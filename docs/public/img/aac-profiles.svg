@@ -2,6 +2,8 @@
   <title id="ttl">How the AAC profiles stack</title>
   <desc id="dsc">HE-AAC v1 and v2 are AAC-LC with SBR and PS sidecars bolted on top. USAC, also called xHE-AAC, keeps the same tools plus a speech core and dynamic range control inside one core, and its auto mode is internal to the encoder.</desc>
   <style>
+    :root { color: #1f2328; }
+    @media (prefers-color-scheme: dark) { :root { color: #c9d1d9; } }
     .t { font: 600 15px system-ui, sans-serif; fill: currentColor; }
     .s { font: 400 12.5px system-ui, sans-serif; fill: currentColor; opacity: .75; }
     .h { font: 700 13px system-ui, sans-serif; fill: currentColor; }

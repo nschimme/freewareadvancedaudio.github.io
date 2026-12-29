@@ -46,7 +46,7 @@ The state is allocated when you open the codec. It is the same at every bitrate 
 
 The spectra and PCM buffers are sized by the build's `MAX_CHANNELS`, so open-time state is a per-build constant; `-Dmax-channels=2` shrinks it to about a quarter. SBR, PS and USAC state is allocated lazily at the first decode of a stream that needs it, so an HE-AAC or xHE-AAC stream peaks above the open-time figure. The xHE-AAC peaks are heap measured on the 2026-12 build (see [Benchmark notes](#benchmark-notes)).
 
-- **Stack:** an encoder task used about 9 KB and a decoder task about 2–8 KB in the benchmark firmware; budget 10–14 KB for the encoder task and 10 KB for a decoder that runs HE-AAC.
+- **Stack:** in a 16 KB task the encoder measured 9.3 KB and the decoder 9.4 KB for AAC-LC, 10.2 KB for HE-AAC; budget 12 KB for either task.
 - **Flash and static RAM:** the default FAAD build takes about 166 KB of flash and 35 KB of static RAM; the default FAAC encoder about 57 KB. Most of FAAD's footprint is optional; see [Trim the build](#trim-the-build).
 - **HE-AAC v2 support costs flash and lazy heap on every HE stream.** With `-Dencoder-ps=true` the encoder gains about 10 KB of flash, and the decoder's PS state is allocated for HE streams even if you never encode v2.
 - **More channels cost nothing on stereo streams.** A 6-channel encoder build uses the same state for a stereo stream as a 2-channel build.
