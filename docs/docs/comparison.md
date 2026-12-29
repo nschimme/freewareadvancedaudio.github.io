@@ -111,13 +111,13 @@ FFmpeg builds can also include FDK-AAC or Apple AudioToolbox encoders ([FFmpeg e
 | HE-AAC v2 (SBR + PS) | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC-LD | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | AAC-ELD | <span class="cmp-no">—</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
-| xHE-AAC (USAC) | <span class="cmp-yes">✓</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-yes" title="USAC decode ships in the AOSP build of FDK-AAC; no FDK-AAC build encodes USAC">*</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
+| xHE-AAC (USAC) | <span class="cmp-yes">✓</span> | <span class="cmp-partial" title="Build- or configuration-dependent">†</span> | <span class="cmp-partial" title="Build-dependent: AOSP external/aac decodes USAC in libAACdec and encodes via the xhe-aac library; the upstream FDK-AAC tree has no USAC">†</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> |
 | DRM / DRM+ audio transport | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> | <span class="cmp-yes">✓</span> | <span class="cmp-no">—</span> | <span class="cmp-no">—</span> |
 
 <details>
 <summary>Profile support notes</summary>
 
-No listed encoder implements AAC Main, AAC SSR or xHE-AAC (USAC) by default, and no listed decoder implements AAC SSR or ER-LC/ER-LTP, so those rows are omitted. exhale encodes xHE-AAC (USAC) only and has no decoder. FDK-AAC's USAC support is build-dependent (*): AOSP's external/aac carries an xHE-AAC encoder library plus USAC decode; the upstream FDK-AAC tree has no USAC encoder. FAAC encodes xHE-AAC (USAC) only when built with `encoder-usac`, which is off by default. FAAD3 does not decode Main, SSR, LTP, ER or DRM streams. SBR and PS extend the LC core to HE-AAC v1 and v2.
+No listed encoder implements AAC Main, AAC SSR or xHE-AAC (USAC) by default, and no listed decoder implements AAC SSR or ER-LC/ER-LTP, so those rows are omitted. exhale encodes xHE-AAC (USAC) only and has no decoder. FDK-AAC's USAC support is build-dependent (†): AOSP's external/aac carries an xHE-AAC encoder library plus USAC decode; the upstream FDK-AAC tree has no USAC encoder. FAAC encodes xHE-AAC (USAC) only when built with `encoder-usac`, which is off by default. FAAD3 does not decode Main, SSR, LTP, ER or DRM streams. SBR and PS extend the LC core to HE-AAC v1 and v2.
 
 FAAC encodes HE-AAC v2 only when built with `encoder-ps`, which is off by default. FAAD decodes HE-AAC v2 in its default build; PS support can be disabled at build time. FFmpeg ELD and USAC support depends on its build.
 
