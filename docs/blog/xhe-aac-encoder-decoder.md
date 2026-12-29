@@ -1,14 +1,14 @@
 ---
 title: "FAAC 3.2: open-source xHE-AAC"
 date: 2026-12-29
-description: "FAAC 3.2 release: libfaac gains an xHE-AAC (USAC) encoder and FAAD3 decodes it by default — the only open-source pair that does both. Low-bitrate quality numbers, ESP32 real-time figures, build flags and patents."
+description: "FAAC 3.2 release: libfaac gains an xHE-AAC (USAC) encoder and FAAD3 decodes it by default — one LGPL library pair, in real time on an ESP32. Low-bitrate quality numbers, ESP32 real-time figures, build flags and patents."
 ---
 
 # FAAC 3.2: open-source xHE-AAC
 
-**The first open-source encoder and decoder for xHE-AAC — useful stereo from 12 kbps, in real time on a $4 microcontroller.**
+**Open-source xHE-AAC in both directions under one LGPL license — useful stereo from 12 kbps, in real time on a $4 microcontroller.**
 
-Need good audio at 12–64 kbps — speech, podcasts, weak links — and open-source code to play it back? Until now that was half-served. FAAC 3.2 closes both halves in one library pair: libfaac encodes xHE-AAC, libfaad3 decodes it.
+Need good audio at 12–64 kbps — speech, podcasts, weak links — and open-source code to play it back? The only open-source xHE-AAC pair until now lived inside Android's tree (external/aac), not as a drop-in library, and [exhale](https://gitlab.com/ecodis/exhale) encodes without decoding. FAAC 3.2 ships both halves as one LGPL library pair: libfaac encodes xHE-AAC, libfaad3 decodes it.
 
 ## What you get
 
@@ -38,7 +38,8 @@ Mono speech 16–32 kbps: xHE-AAC leads AAC-LC by 0.13–0.34 MOS, and it beats 
 | :--- | :--- |
 | exhale | encoder-only; pairing it with FAAD3 means two codebases and two projects |
 | FFmpeg | decodes USAC only in some builds and drops frames when it does; native encoder is LC-only |
-| FDK-AAC and Apple | decode-only; FDK-AAC's custom license grants no patent rights |
+| FDK-AAC and Apple | USAC lives in the AOSP fork, not the upstream FDK-AAC tree, and FDK's license grants no patent rights; Apple is closed-source |
+| Android's external/aac | has both halves, but as an Android-internal library, not a drop-in pair |
 
 ## Patents
 
@@ -61,4 +62,4 @@ faac --object-type xhe-aac -b 24 input.wav -o output.m4a
 faad -o output.wav output.m4a        # FAAD3, default build
 ```
 
-xHE-AAC is the last AAC profile open source could not close — close it with us. For where each profile wins, see the [codec comparison](/docs/comparison); for microcontroller budgets, [AAC on ESP32](/docs/esp32-aac).
+One LGPL pair that round-trips its own streams and runs on a microcontroller. For where each profile wins, see the [codec comparison](/docs/comparison); for microcontroller budgets, [AAC on ESP32](/docs/esp32-aac).
