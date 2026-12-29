@@ -1,10 +1,10 @@
 ---
-title: "FAAC 3.2 adds xHE-AAC encoding; FAAD3 decodes it"
+title: "FAAC 3.2: open-source xHE-AAC"
 date: 2026-12-29
 description: "FAAC 3.2 release: libfaac gains an xHE-AAC (USAC) encoder and FAAD3 decodes it by default — the only open-source pair that does both. Low-bitrate quality numbers, ESP32 real-time figures, build flags and patents."
 ---
 
-# FAAC 3.2 adds xHE-AAC encoding; FAAD3 decodes it
+# FAAC 3.2: open-source xHE-AAC
 
 xHE-AAC (the USAC object type) is the AAC family's low-bitrate profile: one core for speech and music, mandatory dynamic range control, useful stereo from 12 kbps. Until now open source could only do half of it. [exhale](https://gitlab.com/ecodis/exhale) encodes but does not decode; FFmpeg, FDK-AAC and Apple decode but do not encode (FFmpeg's native decoder drops frames that the others play). FAAC 3.2 ships both halves from one library pair: libfaac encodes xHE-AAC when built with `-Dencoder-usac=true` (`faac --object-type xhe-aac`), and libfaad3 decodes it in every default build (`decoder-usac` is on).
 
