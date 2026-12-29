@@ -6,7 +6,7 @@ description: "FAAC 3.2 ships an xHE-AAC encoder; FAAD3 decodes it. One LGPL pair
 
 # FAAC 3.2: open-source xHE-AAC
 
-**Muddy audio on weak links? xHE-AAC keeps speech and music intelligible at 12–64 kbps where AAC-LC collapses. FAAC 3.2 ships the open-source encoder+decoder pair for it — in real time on a $4 microcontroller.**
+**Muddy audio at 24 kbps? xHE-AAC keeps speech and music intelligible where AAC-LC collapses. FAAC 3.2 and FAAD3: the open-source pair that encodes and decodes it from one codebase, under one LGPL license.**
 
 Need good audio at 12–64 kbps — speech, podcasts, weak links — from open-source code? The only xHE-AAC pair in open source until now lived inside Android's tree, and [exhale](https://gitlab.com/ecodis/exhale) encodes without decoding. FAAC 3.2 closes it as a drop-in pair: libfaac encodes, libfaad3 decodes.
 
