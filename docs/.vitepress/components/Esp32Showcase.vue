@@ -21,9 +21,9 @@ const metrics = [
     rows: [
       { name: 'FAAD AAC-LC only', value: 34.8 / 170 * 100, label: '34.8 KB', tone: 'decode' },
       { name: 'FAAD + HE-AAC v1', value: 62.5 / 170 * 100, label: '62.5 KB', tone: 'decode' },
+      { name: 'FAAD defaults, incl. xHE-AAC', value: 165.7 / 170 * 100, label: '165.7 KB', tone: 'decode' },
       { name: 'FAAC defaults, LC + HE-AAC v1', value: 57.4 / 170 * 100, label: '57.4 KB', tone: 'encode' },
-      { name: 'FAAC + xHE-AAC', value: 128.3 / 170 * 100, label: '128.3 KB', tone: 'encode' },
-      { name: 'FAAD defaults, incl. xHE-AAC', value: 165.7 / 170 * 100, label: '165.7 KB', tone: 'decode' }
+      { name: 'FAAC + xHE-AAC', value: 128.3 / 170 * 100, label: '128.3 KB', tone: 'encode' }
     ],
     note: 'Code + constants + initialized data, two channels · lower is better'
   }
