@@ -64,7 +64,7 @@ Measured on 2026-12-29, internal RAM only:
 | :--- | :--- | :--- |
 | ESP32-S3 | 2.6× real time (48 kHz stereo music), 18.7× (16 kHz mono speech) | 1.5× (24 kHz speech), 2.1× (16 kHz speech), 3.9× (48 kHz stereo music), 8.6× (24 kHz mono music) |
 | Classic ESP32 | 2.0–2.4× real time, streamed; 8× (16 kHz mono speech) | 1.4× (24 kHz speech), 2.1× (16 kHz speech), 2.8× (48 kHz stereo music), 5.8× (24 kHz mono music) |
-| ESP32-C6 | 3.1× real time (16 kHz mono speech) | not real time (0.1× on the speech core; the LPD transform has no SIMD or FPU path there) |
+| ESP32-C6 | 3.1× real time (16 kHz mono speech); 0.22× (48 kHz stereo music) | not real time (0.1× on the speech core; the LPD transform has no SIMD or FPU path there) |
 
 - **Heap peaks:** 93 KB for stereo decode and 83 KB for stereo encode; the 16 kHz speech core peaks at 75 KB (decode) and 68 KB (encode).
 - **Open times:** encode in ≤3 ms in every build; decode in about 0.6 s unless you build with [const tables](#tables-in-flash-dconst-tablestrue), which cuts that to under 1 ms.
