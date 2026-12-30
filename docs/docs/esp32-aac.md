@@ -19,7 +19,6 @@ Two things decide what an ESP32 project can do with AAC: whether the chip has an
 | Voice recorder, dashcam | mono or stereo AAC-LC, or xHE-AAC at the lowest bitrate, into storage | S3 or classic | `-Dencoder-usac=true` for xHE | the C6 is not real time for encoding |
 | Surround (5.1) encode | discrete 6-channel encode to storage | ESP32-S3 with PSRAM | `max-channels=6` | encode only was tested; needs PSRAM |
 
-ESP8266 (no FPU, no SBR): AAC-LC decode with Helix only, no tested encoder — not a FAAC/FAAD target.
 
 <Esp32Showcase view="devices" />
 
@@ -178,6 +177,10 @@ Yes, on the ESP32-S3 at about 2× real time for 48 kHz stereo, if you build with
 ### Do I need PSRAM?
 
 Not for AAC-LC, HE-AAC v1 or xHE-AAC, encoding or decoding, on the boards tested — xHE-AAC, the largest, peaked at 93 KB of internal RAM. For 5.1 encode, yes; for HE-AAC v2 encode and decode it depends on the board and on how much internal RAM your app has left. See [When you need PSRAM](#when-you-need-psram).
+
+### Can I use AAC on an ESP8266?
+
+AAC-LC decode with Helix only; no SBR, so no HE-AAC, and no tested encoder — not a FAAC/FAAD target.
 
 ### Does FAAD support multichannel on ESP32?
 
