@@ -58,7 +58,7 @@ Test your own audio with the [browser converter](/playground) or the [listening 
 
 | Where you decode | Use |
 | :--- | :--- |
-| Microcontroller with an FPU (ESP32-S3, classic ESP32) | **[FAAD3](/docs/faad)**: real-time LC, HE-AAC v1 and xHE-AAC; HE-AAC v2 encode opens unbenchmarked; decode needs a PS-less build on the classic ESP32 |
+| Microcontroller with an FPU (ESP32-S3, classic ESP32) | **[FAAD3](/docs/faad)**: real-time LC, HE-AAC v1 and xHE-AAC; HE-AAC v2 encode opens unbenchmarked; decode does not run on the classic ESP32 (out of memory) |
 | Microcontroller without an FPU (ESP32-C6, ESP8266) | **[FAAD3](/docs/faad)** for AAC-LC, real time on the C6; **[Helix](https://github.com/earlephilhower/ESP8266Audio/blob/master/src/libhelix-aac/aacdec.c)** for HE-AAC (no v2) and for the ESP8266; xHE-AAC is untested without an FPU. |
 | DAB+ radio | **FAAD3** decodes DAB+'s 960-sample frames in its default build (`decoder-dab`; [libfaad reference](/docs/libfaad)). |
 | DRM radio | **FDK-AAC**, the only listed decoder with DRM and DRM+ audio transport. Not FAAD3. |
