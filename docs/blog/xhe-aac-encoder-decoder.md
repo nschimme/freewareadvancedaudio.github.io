@@ -29,7 +29,7 @@ Mono speech at 16–32 kbps leads AAC-LC by 0.13–0.34 MOS, and xHE-AAC beats e
 | Encode xHE-AAC (USAC) | build with `-Dencoder-usac=true`; opt-in keeps the default build small |
 | Decode xHE-AAC | FAAD3 default build; no flag |
 | Round-trip your own streams | one pair, one license (LGPL v2.1+) |
-| Real time without PSRAM | decode 2.0–9.6×, encode 1.5–8.6× on ESP32-S3 and classic ESP32 ([details](/docs/esp32-aac#xhe-aac)) |
+| Real time without PSRAM | decode 2.0–18.7×, encode 1.5–8.6× on ESP32-S3 and classic ESP32 ([details](/docs/esp32-aac#xhe-aac)) |
 | Speech core and DRC | speech mode; `-Dencoder-unidrc=true` writes DRC, `decoder-unidrc` applies it |
 
 ## Why this pair

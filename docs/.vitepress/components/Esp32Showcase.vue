@@ -49,7 +49,7 @@ const devices: { name: string; note: string; rows: { profile: string; decode: Sp
       { profile: 'AAC-LC', decode: { value: 11.1, label: '9.3–12.9×' }, encode: { value: 7.5, label: '4.6–10.4×' } },
       { profile: 'HE-AAC v1', decode: { value: 4.5, label: '4.2–4.8×' }, encode: { value: 5.9, label: '4.7–7.1×' } },
       { profile: 'HE-AAC v2', decode: { value: 4.55, label: '4.3–4.8×' }, encode: { value: 2, label: '~2×' } },
-      { profile: 'xHE-AAC', decode: { value: 2.3, label: '2.3×' }, encode: { value: 3.9, label: '3.9×' } }
+      { profile: 'xHE-AAC', decode: { value: 2.6, label: '2.6×' }, encode: { value: 3.9, label: '3.9×' } }
     ]
   },
   {
@@ -132,7 +132,7 @@ const memoryRows = [
           </div>
         </div>
       </div>
-      <p class="esp32-chart-note">The dashed line marks 1× real time. Bars show the 48 kHz stereo music figure; HE-AAC v2 encode is a single scenario. xHE-AAC speech runs faster, up to 9.5× on the S3. See the full notes for exact results.</p>
+      <p class="esp32-chart-note">The dashed line marks 1× real time. Bars show the 48 kHz stereo music figure; HE-AAC v2 encode is a single scenario. xHE-AAC speech runs faster, up to 18.7× on the S3. See the full notes for exact results.</p>
     </figure>
 
     <figure v-else class="esp32-chart-card">

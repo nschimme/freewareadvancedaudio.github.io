@@ -29,7 +29,7 @@ Decode / encode, 48 kHz stereo music; speech and mono runs faster, see [xHE-AAC]
 
 | Board | AAC-LC | HE-AAC v1 | HE-AAC v2 | xHE-AAC |
 | :--- | :---: | :---: | :---: | :---: |
-| ESP32-S3 | 11.1× / 7.5× | 4.5× / 5.9× | 4.55× / 2× | 2.3× / 3.9× |
+| ESP32-S3 | 11.1× / 7.5× | 4.5× / 5.9× | 4.55× / 2× | 2.6× / 3.9× |
 | Classic ESP32 | 10.4× / 6× | 3.9× / 2.8× | — | 2.2× / 2.8× |
 | ESP32-C6 | 9.35× / 0.5× | 2.45× / 0.23× | — / 0.1× | 3.1× / 0.1× |
 
@@ -62,7 +62,7 @@ Measured on 2026-12-29, internal RAM only:
 
 | Chip | Decode | Encode |
 | :--- | :--- | :--- |
-| ESP32-S3 | 2.3× real time (48 kHz stereo music), 9.5× (16 kHz mono speech) | 1.5× (24 kHz speech), 2.1× (16 kHz speech), 3.9× (48 kHz stereo music), 8.6× (24 kHz mono music) |
+| ESP32-S3 | 2.6× real time (48 kHz stereo music), 18.7× (16 kHz mono speech) | 1.5× (24 kHz speech), 2.1× (16 kHz speech), 3.9× (48 kHz stereo music), 8.6× (24 kHz mono music) |
 | Classic ESP32 | 2.0–2.4× real time, streamed; 8× (16 kHz mono speech) | 1.4× (24 kHz speech), 2.1× (16 kHz speech), 2.8× (48 kHz stereo music), 5.8× (24 kHz mono music) |
 | ESP32-C6 | 3.1× real time (16 kHz mono speech) | not real time (0.1× on the speech core; the LPD transform has no SIMD or FPU path there) |
 
