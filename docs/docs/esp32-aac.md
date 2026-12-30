@@ -80,6 +80,7 @@ Measured on 2026-12-30 on `xhe-aac-final-8`, internal RAM only:
 - **Heap peaks:** 93 KB for stereo decode and 83 KB for stereo encode; the 16 kHz speech core peaks at 75 KB (decode) and 68 KB (encode).
 - **Open times:** encode in ≤3 ms in every build; decode in about 0.6 s unless you build with [const tables](#tables-in-flash-dconst-tablestrue), which cuts that to under 1 ms.
 - **Fidelity:** decoded audio matches the host decoder at 103–106 dB SNR on every clip.
+- **PS (HE-AAC v2) or xHE-AAC?** HE-AAC v2 stays relevant for two things: decoding existing v2 and DAB+ streams, which only the S3 can do, and the 16–24 kbps stereo band, where v2 leads slightly. For new low-bitrate stereo, xHE-AAC is the better default on ESP32: it covers 12–64 kbps in one profile, adds the speech core and DRC, beats v2 above 24 kbps, and runs on the classic ESP32 too.
 
 ## When you need PSRAM
 
