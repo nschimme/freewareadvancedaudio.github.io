@@ -21,6 +21,8 @@ Two things decide what an ESP32 project can do with AAC: whether the chip has an
 | ESP32-C6 (160 MHz) | No | AAC-LC, xHE-AAC (FAAD3, 16 kHz speech), HE-AAC v1 (Helix) | Nothing in real time; mono voice comes closest (about 0.5×) | No FPU: FAAC runs at a fraction of real time on stereo |
 | ESP8266 (80/160 MHz) | No | AAC-LC (Helix) | None tested | No SBR, so no HE-AAC |
 
+<Esp32Showcase view="devices" />
+
 PSRAM depends on the module, not the chip: check your board's datasheet. HE-AAC v2 encode runs at about 2× real time on the ESP32-S3 for 48 kHz stereo, which is one scenario and a rough indication, not a general figure.
 
 ### Speed, times real time
@@ -37,12 +39,14 @@ Decode / encode, 48 kHz stereo music; speech and mono runs faster, see [xHE-AAC]
 
 The state is allocated when you open the codec. It is the same at every bitrate and sample rate.
 
-| Feature | Library | FPU | Heap |
-| :--- | :--- | :--- | :--- |
-| Open-time state, default 8-channel build | FAAD | Yes | ~164 KB, the same for every profile |
-| Open-time state, `-Dmax-channels=2` | FAAD | Yes | ~40 KB |
-| xHE-AAC decode peak, 2 channels | FAAD | Yes | stereo 93 KB, mono speech 75 KB |
-| xHE-AAC encode peak, 2 channels | FAAC | Yes | stereo 83 KB, mono speech 68 KB |
+| Profile (2-channel build) | Decode peak | Encode peak |
+| :--- | :--- | :--- |
+| AAC-LC | ~40 KB | mono ~40 KB, stereo ~68 KB |
+| HE-AAC v1 | ~40 KB | stereo ~68 KB |
+| HE-AAC v2 | ~40 KB | stereo ~68 KB |
+| xHE-AAC | stereo 93 KB, mono speech 75 KB | stereo 83 KB, mono speech 68 KB |
+
+The 8-channel default build opens at ~164 KB for every profile and peaks there for LC and HE; `-Dmax-channels=2` quarters it. Encoder peaks above are 8-channel-build measurements of what the stream needs.
 
 The spectra and PCM buffers are sized by the build's `MAX_CHANNELS`, so open-time state is a per-build constant; `-Dmax-channels=2` shrinks it to about a quarter. SBR, PS and USAC state is allocated lazily at the first decode of a stream that needs it, so an HE-AAC or xHE-AAC stream peaks above the open-time figure. The xHE-AAC peaks are heap measured on the 2026-12 build (see [Benchmark notes](#benchmark-notes)).
 
@@ -133,6 +137,8 @@ Each switch on its own, against the defaults:
 **Build options mostly save flash, not RAM.** The encoder's static RAM is 22 KB in every build, and its heap state depends on what you encode: mono against stereo, and AAC-LC against HE-AAC. Leave `encoder-ps` off unless you encode v2; it adds state to every HE-AAC stream.
 
 ### Tables in flash: `-Dconst-tables=true`
+
+<Esp32Showcase view="memory" />
 
 On a microcontroller flash is the cheap resource and RAM the scarce one, so this option is the recommended default for embedded builds: it stores the lookup tables of both libraries as constant data instead of computing them at the first open. Measured on an ESP32-S3:
 
