@@ -9,7 +9,7 @@ pageClass: esp32-aac-page
 Two things decide what an ESP32 project can do with AAC: whether the chip has an **FPU**, and how much **internal RAM** the codec state needs. PSRAM is how you get past the second limit, but the profiles below all fit without it. A third lever is the build: every FAAC and FAAD feature is optional, an AAC-LC-only decoder is 34.8 KB of flash, and `-Dconst-tables=true` moves the lookup tables into flash so the decoder's static state all but disappears. See [Trim the build](#trim-the-build).
 
 - **ESP32-S3 with PSRAM** is the board to pick. It runs every path tested here: decode and encode through HE-AAC v2 and xHE-AAC, plus 5.1 encode.
-- **Classic ESP32 without PSRAM** decodes and encodes AAC-LC, HE-AAC v1 and xHE-AAC in real time, all from internal RAM. HE-AAC v2 encode opens and encodes on current builds (not speed-benchmarked there), and an HE-AAC v2 stream plays as its mono half-rate core.
+- **Classic ESP32 without PSRAM** decodes and encodes AAC-LC, HE-AAC v1 and xHE-AAC in real time, all from internal RAM. HE-AAC v2 encode opens and encodes on current builds (not speed-benchmarked there); decode needs a PS-less build — the default build runs out of memory on the first v2 frame, and a PS-less build plays the mono half-rate core.
 - **No FPU (ESP32-C6, ESP8266):** FAAD decodes AAC-LC in real time on the C6, and xHE-AAC on its 16 kHz speech core; anything with SBR — HE-AAC, xHE music — is not real time there, and HE-AAC v1 in real time comes from Helix. FAAC encoding on the C6 is far below real time on stereo; mono voice is the target.
 
 ## Choose your board
@@ -17,7 +17,7 @@ Two things decide what an ESP32 project can do with AAC: whether the chip has an
 | Board | FPU | Plays in real time | Records in real time | What limits it |
 | :--- | :--- | :--- | :--- | :--- |
 | ESP32-S3 (240 MHz) | Yes | AAC-LC, HE-AAC v1, HE-AAC v2, xHE-AAC | AAC-LC, HE-AAC v1, HE-AAC v2, xHE-AAC, and 5.1 with PSRAM | 5.1 needs PSRAM |
-| Classic ESP32 (240 MHz) | Yes | AAC-LC, HE-AAC v1, xHE-AAC (streamed) | AAC-LC, HE-AAC v1, xHE-AAC | HE-AAC v2 decode falls back to the mono core; v2 encode opens on current builds, unbenchmarked |
+| Classic ESP32 (240 MHz) | Yes | AAC-LC, HE-AAC v1, xHE-AAC (streamed) | AAC-LC, HE-AAC v1, xHE-AAC | HE-AAC v2 decode needs a PS-less build (default runs out of memory on the first frame); v2 encode opens, unbenchmarked |
 | ESP32-C6 (160 MHz) | No | AAC-LC, xHE-AAC (FAAD3, 16 kHz speech), HE-AAC v1 (Helix) | Nothing in real time; mono voice comes closest (about 0.5×) | No FPU: FAAC runs at a fraction of real time on stereo |
 | ESP8266 (80/160 MHz) | No | AAC-LC (Helix) | None tested | No SBR, so no HE-AAC |
 
@@ -81,7 +81,7 @@ In practice:
 - **5.1 encode always needs PSRAM** on the S3: its state is far larger than the 245 KB free.
 - **Stereo HE-AAC v2 encode** opens on a bare S3 but leaves little for anything else; on the bare classic ESP32 it opens on current builds, where earlier builds failed.
 - **Stereo HE-AAC v1 encode** ran on a bare classic ESP32, leaving about 115 KB for your PCM buffers and everything else.
-- **HE-AAC v2 decode** ran from internal RAM on the S3. On the classic ESP32 it did not: the decoder fell back to the mono half-rate core, so check the channel count and sample rate it reports.
+- **HE-AAC v2 decode** ran from internal RAM on the S3. On the classic ESP32 the default build ran out of memory on the first v2 frame; build without PS to play the mono half-rate core.
 - **Everything else — AAC-LC, HE-AAC v1, xHE-AAC, decode and encode — ran from internal RAM on every board and profile tested.** Every figure newly measured on this page comes from runs without PSRAM.
 
 ## If it doesn't fit
