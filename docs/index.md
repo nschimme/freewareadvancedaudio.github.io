@@ -62,7 +62,7 @@ Every feature is a build option: HE-AAC (SBR), HE-AAC v2 (PS), xHE-AAC (USAC), D
 
 ## AAC-LC, HE-AAC and xHE-AAC. Faster than real time. On an ESP32. {data-icon="microchip"}
 
-The same FAAC and FAAD libraries that lead on powerful machines also run in real time on the ESP32-S3 and the original ESP32. Even the original ESP32, without PSRAM, encodes and decodes xHE-AAC at 2× real time or better.
+The same FAAC and FAAD libraries that lead on powerful machines also run in real time on the ESP32-S3 and the original ESP32. Even the original ESP32, without PSRAM, runs xHE-AAC in real time: decode at 2× or better, encode at 1.4× or better.
 
 <Esp32Showcase view="home" />
 
