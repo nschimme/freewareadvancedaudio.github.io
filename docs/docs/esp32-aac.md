@@ -18,15 +18,9 @@ Two things decide what an ESP32 project can do with AAC: whether the chip has an
 | Wi-Fi speaker, internet radio | streamed AAC-LC / HE-AAC v1 decode, DAB+ optional | classic ESP32 or S3 | FAAD3 defaults (DAB frames on) | classic: HE-AAC v2 does not run, xHE music runs at 2.2× |
 | Voice recorder, dashcam | mono or stereo AAC-LC, or xHE-AAC at the lowest bitrate, into storage | S3 or classic | `-Dencoder-usac=true` for xHE | the C6 is not real time for encoding |
 | Wearable, hearing aid | xHE-AAC speech-core decode at low power | ESP32-C6 | FAAD3 defaults | speech core only, 3.1× real time; xHE music is 0.22× there |
+| Surround (5.1) encode | discrete 6-channel encode to storage | ESP32-S3 with PSRAM | `max-channels=6` | encode only was tested; needs PSRAM |
 
-## Choose your board
-
-| Board | FPU | Plays in real time | Records in real time | What limits it |
-| :--- | :--- | :--- | :--- | :--- |
-| ESP32-S3 (240 MHz) | Yes | AAC-LC, HE-AAC v1, HE-AAC v2, xHE-AAC | AAC-LC, HE-AAC v1, HE-AAC v2, xHE-AAC, and 5.1 with PSRAM | 5.1 needs PSRAM |
-| Classic ESP32 (240 MHz) | Yes | AAC-LC, HE-AAC v1, xHE-AAC (streamed) | AAC-LC, HE-AAC v1, xHE-AAC | HE-AAC v2 decode does not run (out of memory on the first frame, default and PS-less builds); v2 encode opens, unbenchmarked |
-| ESP32-C6 (160 MHz) | No | AAC-LC, xHE-AAC (FAAD3, 16 kHz speech), HE-AAC v1 (Helix) | Nothing in real time; mono voice comes closest (about 0.5×) | No FPU: FAAC runs at a fraction of real time on stereo |
-| ESP8266 (80/160 MHz) | No | AAC-LC (Helix) | None tested | No SBR, so no HE-AAC |
+ESP8266 (no FPU, no SBR): AAC-LC decode with Helix only, no tested encoder — not a FAAC/FAAD target.
 
 <Esp32Showcase view="devices" />
 
