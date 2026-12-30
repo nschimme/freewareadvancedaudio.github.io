@@ -8,10 +8,6 @@ pageClass: esp32-aac-page
 
 Two things decide what an ESP32 project can do with AAC: whether the chip has an **FPU**, and how much **internal RAM** the codec state needs. PSRAM is how you get past the second limit, but the profiles below all fit without it. A third lever is the build: every FAAC and FAAD feature is optional, an AAC-LC-only decoder is 34.8 KB of flash, and `-Dconst-tables=true` moves the lookup tables into flash so the decoder's static state all but disappears. See [Trim the build](#trim-the-build).
 
-- **ESP32-S3 with PSRAM** is the board to pick. It runs every path tested here: decode and encode through HE-AAC v2 and xHE-AAC, plus 5.1 encode.
-- **Classic ESP32 without PSRAM** decodes and encodes AAC-LC, HE-AAC v1 and xHE-AAC in real time, all from internal RAM. HE-AAC v2 encode opens and encodes on current builds (not speed-benchmarked there); decode does not run: the default and PS-less builds both run out of memory on the first v2 frame, because the lazy SBR/PS state does not fit in internal RAM.
-- **No FPU (ESP32-C6, ESP8266):** FAAD decodes AAC-LC in real time on the C6, and xHE-AAC on its 16 kHz speech core; anything with SBR — HE-AAC, xHE music — is not real time there, and HE-AAC v1 in real time comes from Helix. FAAC encoding on the C6 is far below real time on stereo; mono voice is the target.
-
 ## Pick a board for your job
 
 | Product | Audio path | Board | Build | Caveat |
@@ -93,7 +89,6 @@ For reference, a bare ESP32-S3 (minimal firmware, Wi-Fi and Bluetooth not starte
 
 In practice:
 
-- **5.1 encode always needs PSRAM** on the S3: its state is far larger than the 245 KB free.
 - **Stereo HE-AAC v2 encode** opens on a bare S3 but leaves little for anything else; on the bare classic ESP32 it opens on current builds, where earlier builds failed.
 - **Stereo HE-AAC v1 encode** ran on a bare classic ESP32, leaving about 115 KB for your PCM buffers and everything else.
 - **HE-AAC v2 decode** ran from internal RAM on the S3. On the classic ESP32 it did not: the default and PS-less builds both ran out of memory on the first v2 frame.
@@ -176,14 +171,6 @@ Two caveats. On the classic ESP32, which reads flash through a 32 KB cache, deco
 
 Yes: AAC-LC and HE-AAC v1 on every chip with an FPU, xHE-AAC on the S3 and the classic ESP32, and stereo HE-AAC v2 on the S3 and, unbenchmarked, the classic ESP32. See [Choose your board](#choose-your-board).
 
-### Can an ESP32 encode xHE-AAC?
-
-Yes, with `-Dencoder-usac=true`: 1.4–5.8× real time on the classic ESP32 and 1.5–8.6× on the S3, including the 16 kHz speech core. See [xHE-AAC](#xhe-aac).
-
-### Should I enable const tables?
-
-For microcontroller builds, yes: it removes nearly all static RAM (58 KB to under 1 KB for the decoder) and the first open goes from about 0.6 s to milliseconds. The cost is flash (18–63 KB) and, on the classic ESP32 only, about 12–20% slower decode. See [Tables in flash](#tables-in-flash-dconst-tablestrue).
-
 ### What is the difference between AAC-LC, HE-AAC v1, and HE-AAC v2?
 
 LC is the baseline; v1 adds SBR for low bitrates; v2 adds PS for low-bitrate stereo.
@@ -195,10 +182,6 @@ Yes, on the ESP32-S3 at about 2× real time for 48 kHz stereo, if you build with
 ### Do I need PSRAM?
 
 Not for AAC-LC, HE-AAC v1 or xHE-AAC, encoding or decoding, on the boards tested — xHE-AAC, the largest, peaked at 93 KB of internal RAM. For 5.1 encode, yes; for HE-AAC v2 encode and decode it depends on the board and on how much internal RAM your app has left. See [When you need PSRAM](#when-you-need-psram).
-
-### Can I use AAC on an ESP8266?
-
-AAC-LC decode with Helix. No HE-AAC (no SBR) and no tested encoder.
 
 ### Does FAAD support multichannel on ESP32?
 
