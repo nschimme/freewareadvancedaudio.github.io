@@ -12,6 +12,20 @@ Two things decide what an ESP32 project can do with AAC: whether the chip has an
 - **Classic ESP32 without PSRAM** decodes and encodes AAC-LC, HE-AAC v1 and xHE-AAC in real time, all from internal RAM. HE-AAC v2 encode opens and encodes on current builds (not speed-benchmarked there); decode does not run: the default and PS-less builds both run out of memory on the first v2 frame, because the lazy SBR/PS state does not fit in internal RAM.
 - **No FPU (ESP32-C6, ESP8266):** FAAD decodes AAC-LC in real time on the C6, and xHE-AAC on its 16 kHz speech core; anything with SBR — HE-AAC, xHE music — is not real time there, and HE-AAC v1 in real time comes from Helix. FAAC encoding on the C6 is far below real time on stereo; mono voice is the target.
 
+## Pick a board for your job
+
+| You want to | Board | Build | Caveat |
+| :--- | :--- | :--- | :--- |
+| Play AAC-LC | any board tested | FAAD3 defaults | — |
+| Play HE-AAC v1 | S3 or classic; C6 via Helix | FAAD3 defaults | on the C6 it is Helix, not FAAD3 |
+| Play HE-AAC v2 | ESP32-S3 | FAAD3 defaults | classic runs out of memory on the first frame |
+| Play xHE-AAC music | S3 or classic | FAAD3 defaults | C6: speech core only |
+| Record stereo music (LC or v1) | S3 or classic | FAAC defaults | — |
+| Record stereo HE-AAC v2 | ESP32-S3 | `-Dencoder-ps=true` | about 2×, one scenario |
+| Record xHE-AAC | S3 or classic | `-Dencoder-usac=true` | C6 is not real time |
+| Record mono voice | S3 or classic | FAAC defaults | C6 sits near 0.5×, not real time |
+| Record 5.1 | ESP32-S3 with PSRAM | `-Dmax-channels=6` | encode only was tested |
+
 ## Choose your board
 
 | Board | FPU | Plays in real time | Records in real time | What limits it |
