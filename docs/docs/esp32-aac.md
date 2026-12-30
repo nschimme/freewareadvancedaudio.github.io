@@ -74,7 +74,7 @@ Measured on 2026-12-30 on `xhe-aac-final-8`, internal RAM only:
 
 Compare the state size above with the internal RAM that is free in your own app, after Wi-Fi, Bluetooth and your tasks have started: `heap_caps_get_free_size(MALLOC_CAP_INTERNAL)`. If the state is close to that number, or the open call returns an out-of-memory error, move the state to PSRAM.
 
-For reference, a bare ESP32-S3 (minimal firmware, Wi-Fi and Bluetooth not started) has about 245 KB free and a bare classic ESP32 about 257 KB. Free RAM is split into regions: on the classic ESP32 the HE-AAC v1 encoder opened and ran, but the build with HE-AAC v2 support did not open, although 257 KB was free.
+For reference, a bare ESP32-S3 (minimal firmware, Wi-Fi and Bluetooth not started) has about 245 KB free and a bare classic ESP32 about 257 KB. Free RAM is split into regions: on the classic ESP32 the HE-AAC v1 encoder opened and ran; the build with HE-AAC v2 support only opened on current builds, after region fixes, although 257 KB was free.
 
 In practice:
 
