@@ -17,7 +17,6 @@ Two things decide what an ESP32 project can do with AAC: whether the chip has an
 | Battery doorbell, baby monitor, intercom | mono voice encode and decode, real time, no PSRAM | classic ESP32 | FAAC and FAAD defaults | the C6 sits near 0.5×, not real time; internal RAM is enough |
 | Wi-Fi speaker, internet radio | streamed AAC-LC / HE-AAC v1 decode, DAB+ optional | classic ESP32 or S3 | FAAD3 defaults (DAB frames on) | classic: HE-AAC v2 does not run, xHE music runs at 2.2× |
 | Voice recorder, dashcam | mono or stereo AAC-LC, or xHE-AAC at the lowest bitrate, into storage | S3 or classic | `-Dencoder-usac=true` for xHE | the C6 is not real time for encoding |
-| Wearable, hearing aid | xHE-AAC speech-core decode at low power | ESP32-C6 | FAAD3 defaults | speech core only, 3.1× real time; xHE music is 0.22× there |
 | Surround (5.1) encode | discrete 6-channel encode to storage | ESP32-S3 with PSRAM | `max-channels=6` | encode only was tested; needs PSRAM |
 
 ESP8266 (no FPU, no SBR): AAC-LC decode with Helix only, no tested encoder — not a FAAC/FAAD target.
