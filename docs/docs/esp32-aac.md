@@ -25,7 +25,7 @@ PSRAM depends on the module, not the chip: check your board's datasheet. HE-AAC 
 
 ### Speed, times real time
 
-Decode / encode, 48 kHz stereo music; speech and mono runs faster, see [xHE-AAC](#xhe-aac) and the [benchmark notes](#benchmark-notes). The C6's HE-AAC row is Helix, the only decoder that runs it there.
+Decode / encode, 48 kHz stereo music; speech and mono runs faster, see [xHE-AAC](#xhe-aac) and the [benchmark notes](#benchmark-notes). The C6's HE-AAC row is Helix, the only decoder that runs it there, and its xHE figure is 16 kHz mono speech — not the same workload.
 
 | Board | AAC-LC | HE-AAC v1 | HE-AAC v2 | xHE-AAC |
 | :--- | :---: | :---: | :---: | :---: |
