@@ -14,17 +14,14 @@ Two things decide what an ESP32 project can do with AAC: whether the chip has an
 
 ## Pick a board for your job
 
-| You want to | Board | Build | Caveat |
-| :--- | :--- | :--- | :--- |
-| Play AAC-LC | any board tested | FAAD3 defaults | — |
-| Play HE-AAC v1 | S3 or classic; C6 via Helix | FAAD3 defaults | on the C6 it is Helix, not FAAD3 |
-| Play HE-AAC v2 | ESP32-S3 | FAAD3 defaults | classic runs out of memory on the first frame |
-| Play xHE-AAC music | S3 or classic | FAAD3 defaults | C6: speech core only |
-| Record stereo music (LC or v1) | S3 or classic | FAAC defaults | — |
-| Record stereo HE-AAC v2 | ESP32-S3 | `-Dencoder-ps=true` | about 2×, one scenario |
-| Record xHE-AAC | S3 or classic | `-Dencoder-usac=true` | C6 is not real time |
-| Record mono voice | S3 or classic | FAAC defaults | C6 sits near 0.5×, not real time |
-| Record 5.1 | ESP32-S3 with PSRAM | `-Dmax-channels=6` | encode only was tested |
+| Product | Audio path | Board | Build | Caveat |
+| :--- | :--- | :--- | :--- | :--- |
+| Smart speaker, voice assistant | TTS and stream playback (AAC-LC, HE-AAC v1); intercom is mono voice encode | ESP32-S3 on a PSRAM module | FAAD3 and FAAC defaults; `-Dencoder-usac=true` for low-bitrate intercom | Wi-Fi and Bluetooth share internal RAM: check `heap_caps_get_free_size` before trusting a table; HE-AAC v2 decode does not run on classic |
+| Smart panel, thermostat, appliance prompts | short mono AAC-LC prompts from flash | any board with an FPU, the C6 included | trimmed decoder, 34.8 KB of flash: `-Ddecoder-sbr=false -Ddecoder-ps=false -Ddecoder-dab=false -Ddecoder-drc=false -Ddecoder-usac=false` | prompts at 24 kHz mono sit well inside the trim |
+| Battery doorbell, baby monitor, intercom | mono voice encode and decode, real time, no PSRAM | classic ESP32 | FAAC and FAAD defaults | the C6 sits near 0.5×, not real time; internal RAM is enough |
+| Wi-Fi speaker, internet radio | streamed AAC-LC / HE-AAC v1 decode, DAB+ optional | classic ESP32 or S3 | FAAD3 defaults (DAB frames on) | classic: HE-AAC v2 does not run, xHE music runs at 2.2× |
+| Voice recorder, dashcam | mono or stereo AAC-LC, or xHE-AAC at the lowest bitrate, into storage | S3 or classic | `-Dencoder-usac=true` for xHE | the C6 is not real time for encoding |
+| Wearable, hearing aid | xHE-AAC speech-core decode at low power | ESP32-C6 | FAAD3 defaults | speech core only, 3.1× real time; xHE music is 0.22× there |
 
 ## Choose your board
 
