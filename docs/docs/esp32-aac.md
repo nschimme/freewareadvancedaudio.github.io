@@ -111,6 +111,7 @@ The default build enables SBR, HE-AAC v2 decoding, xHE-AAC decoding, DAB and DRC
 
 - **HE-AAC v2 encode** is off by default and needs `-Dencoder-ps=true`.
 - **xHE-AAC encode** is off by default and needs `-Dencoder-usac=true`, with its costs measured in the [xHE-AAC](#xhe-aac) section.
+- **DRC:** ship `-Ddecoder-drc=false` unless your product wants loudness normalization applied by the codec: it saves 2.9 KB of flash, and FAAC writes uniDRC only on request (`-Dencoder-unidrc=true`), so a product that manages loudness itself ships neither side.
 
 Pick the smallest build that covers what you need.
 
