@@ -17,7 +17,7 @@ Two things decide what an ESP32 project can do with AAC: whether the chip has an
 | Battery doorbell, baby monitor, intercom | mono voice encode and decode, real time, no PSRAM | classic ESP32 | FAAC and FAAD defaults | the C6 sits near 0.5×, not real time; internal RAM is enough |
 | Wi-Fi speaker, internet radio | streamed AAC-LC / HE-AAC v1 decode, DAB+ optional | classic ESP32 or S3 | FAAD3 defaults (DAB frames on) | classic: HE-AAC v2 does not run, xHE music runs at 2.2× |
 | Voice recorder, dashcam | mono or stereo AAC-LC, or xHE-AAC at the lowest bitrate, into storage | S3 or classic | `-Dencoder-usac=true` for xHE | the C6 is not real time for encoding |
-| Surround (5.1) encode | discrete 6-channel encode to storage | ESP32-S3 with PSRAM | `max-channels=6` | encode only was tested; needs PSRAM |
+| Surround (5.1/7.1) | discrete encode to storage, or decode and downmix to stereo | ESP32-S3 | `max-channels=6` for encode and HE decode; 8 for 7.1 decode | needs PSRAM to encode; decode fits internal RAM, see [multichannel](#does-faad-support-multichannel-on-esp32) |
 
 
 <Esp32Showcase view="devices" />
@@ -34,6 +34,8 @@ Decode / encode, 48 kHz stereo music; speech and mono runs faster, see [xHE-AAC]
 | Classic ESP32 | 10.4× / 6× | 3.9× / 2.8× | — | 2.2× / 2.8× |
 | ESP32-C6 | 9.35× / 0.5× | 2.45× / 0.23× | — / 0.1× | 3.1× / 0.1× |
 
+Multichannel: 5.1 decode 7.4×, downmix to stereo 11× (16 kHz, S3); see [multichannel](#does-faad-support-multichannel-on-esp32).
+
 ## What each feature costs in RAM
 
 The state is allocated when you open the codec. It is the same at every bitrate and sample rate.
@@ -45,7 +47,7 @@ The state is allocated when you open the codec. It is the same at every bitrate 
 | HE-AAC v2 | ~40 KB | stereo ~68 KB |
 | xHE-AAC | stereo 93 KB, mono speech 75 KB | stereo 83 KB, mono speech 68 KB |
 
-The 8-channel default build opens at ~164 KB for every profile and peaks there for LC and HE; `-Dmax-channels=2` quarters it. Encoder peaks above are 8-channel-build measurements of what the stream needs.
+The 8-channel default build opens at ~164 KB for every profile and peaks there for LC; on the ESP32-S3 the HE-AAC state does not fit at 8 channels (NO_MEMORY at first decode) — use `-Dmax-channels=6` for HE-AAC. `-Dmax-channels=2` quarters the open-time state. Encoder peaks above are 8-channel-build measurements of what the stream needs.
 
 The spectra and PCM buffers are sized by the build's `MAX_CHANNELS`, so open-time state is a per-build constant; `-Dmax-channels=2` shrinks it to about a quarter. SBR, PS and USAC state is allocated lazily at the first decode of a stream that needs it, so an HE-AAC or xHE-AAC stream peaks above the open-time figure. The xHE-AAC peaks are heap measured on the 2026-12 build (see [Benchmark notes](#benchmark-notes)).
 
@@ -107,7 +109,7 @@ The default build enables SBR, HE-AAC v2 decoding, xHE-AAC decoding, DAB and DRC
 | `decoder-ps` | on | HE-AAC v2 decode; those streams play as mono | −11.8 KB flash, −16.9 KB static RAM |
 | `decoder-dab` | on | DAB 960/120-sample frames; ordinary AAC unaffected | −4.7 KB flash, −13.2 KB static RAM |
 | `decoder-drc` | on | codec-side loudness normalization; products that manage loudness themselves should ship it off | −2.9 KB flash |
-| `decoder-downmix` | on | stereo downmix of 5.1/7.1 sources on narrow builds; a 6-channel build is only for discrete surround and needs PSRAM | unmeasured |
+| `decoder-downmix` | on | stereo downmix of 5.1/7.1 sources on narrow builds; a 6-channel build is only for discrete surround and needs PSRAM | 5.1/7.1 → stereo plays on S3 at 11× (16 kHz); heap unchanged |
 | `decoder-usac` | on | xHE-AAC decoding | part of the 165.7 KB default |
 | `encoder-ps` | off | — (turning it on adds HE-AAC v2 encoding) | +10 KB flash, PS state on every HE stream |
 | `encoder-usac` | off | — (turning it on adds xHE-AAC encoding) | 128.3 KB encoder flash |
@@ -176,7 +178,7 @@ Yes, on the ESP32-S3 at about 2× real time for 48 kHz stereo, if you build with
 
 ### Do I need PSRAM?
 
-Not for AAC-LC, HE-AAC v1 or xHE-AAC, encoding or decoding, on the boards tested — xHE-AAC, the largest, peaked at 93 KB of internal RAM. For 5.1 encode, yes; for HE-AAC v2 encode and decode it depends on the board and on how much internal RAM your app has left. See [When you need PSRAM](#when-you-need-psram).
+Not for AAC-LC, HE-AAC v1 or xHE-AAC, encoding or decoding, on the boards tested — xHE-AAC, the largest, peaked at 93 KB of internal RAM. Multichannel decode fits internal RAM; 5.1 encode needs PSRAM. For HE-AAC v2 encode and decode it depends on the board and on how much internal RAM your app has left. See [When you need PSRAM](#when-you-need-psram).
 
 ### Can I use AAC on an ESP8266?
 
@@ -184,14 +186,14 @@ AAC-LC decode with Helix only; no SBR, so no HE-AAC, and no tested encoder — n
 
 ### Does FAAD support multichannel on ESP32?
 
-Not measured. The decoder tests covered stereo.
+Yes. Measured on the ESP32-S3 with synthesized 5.1 and 7.1 clips at 16 kHz: 5.1 discrete decode in a `-Dmax-channels=6` build at 7.4× real time, 7.1 LC decode in the default 8-channel build, and downmix of either to stereo at 11× with heap unchanged. HE-AAC state does not fit in the 8-channel build on the S3 (NO_MEMORY), so 7.1 and HE-AAC are mutually exclusive there; use `-Dmax-channels=6` for HE-AAC. Encode still needs PSRAM.
 
 <details>
 <summary>Known limits and benchmark notes</summary>
 
 - Memory figures are heap taken by the codec on a minimal firmware. Wi-Fi, Bluetooth and your own tasks draw from the same pool and were not measured.
 - Stereo HE-AAC v1 encode on the classic ESP32 was tested with a PCM buffer under 0.1 s, so its speed (at least 2.8× real time) is a lower bound.
-- 5.1 was tested as encode only. The 5.1 test input was synthesized from a stereo clip, so it is valid for memory but not for speed. 5.1 decode and an 8-channel decoder build were not measured.
+- 5.1/7.1 decode was measured on the S3 from synthesized clips (valid for memory and speed at 16 kHz, not listening quality). The 8-channel build was measured: 7.1 LC decodes, HE-AAC state does not fit on the S3.
 - Speed and bitrate accuracy were measured, not listening quality.
 
 The xHE-AAC speed and stack figures come from on-device runs of `xhe-aac-final-8` (`511670e2`) on ESP-IDF v5.5.5 on 2026-12-30; the const-tables, flash and static-RAM figures from `esp32-next-release` (`8891486e`) on 2026-12-29. Both campaigns used an ESP32-S3 (8 MB PSRAM), an ESP32-C6 and a classic ESP32, all without PSRAM; the classic ESP32 HE-AAC v2 encoder open was verified on the same final-8 build. Speed ranges for AAC-LC and HE-AAC v1 come from the [full ESP32 AAC benchmark notes](https://gist.github.com/nschimme/cfa0a3d225c8c001eb7d998739b7298a), which cover earlier builds, scenarios, and exact numbers.
