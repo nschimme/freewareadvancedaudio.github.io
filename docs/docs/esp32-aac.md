@@ -195,6 +195,6 @@ Not measured. The decoder tests covered stereo.
 - 5.1 was tested as encode only. The 5.1 test input was synthesized from a stereo clip, so it is valid for memory but not for speed. 5.1 decode and an 8-channel decoder build were not measured.
 - Speed and bitrate accuracy were measured, not listening quality.
 
-The xHE-AAC speed and stack figures come from on-device runs of `xhe-aac-final-8` (`409b8268`) on ESP-IDF v5.5.5 on 2026-12-30; the const-tables, flash and static-RAM figures from `esp32-next-release` (`8891486e`) on 2026-12-29. Both campaigns used an ESP32-S3 (8 MB PSRAM), an ESP32-C6 and a classic ESP32, all without PSRAM. Speed ranges for AAC-LC and HE-AAC v1 come from the [full ESP32 AAC benchmark notes](https://gist.github.com/nschimme/cfa0a3d225c8c001eb7d998739b7298a), which cover earlier builds, scenarios, and exact numbers.
+The xHE-AAC speed and stack figures come from on-device runs of `xhe-aac-final-8` (`511670e2`) on ESP-IDF v5.5.5 on 2026-12-30; the const-tables, flash and static-RAM figures from `esp32-next-release` (`8891486e`) on 2026-12-29. Both campaigns used an ESP32-S3 (8 MB PSRAM), an ESP32-C6 and a classic ESP32, all without PSRAM. Speed ranges for AAC-LC and HE-AAC v1 come from the [full ESP32 AAC benchmark notes](https://gist.github.com/nschimme/cfa0a3d225c8c001eb7d998739b7298a), which cover earlier builds, scenarios, and exact numbers.
 
 </details>
