@@ -6,14 +6,14 @@ pageClass: esp32-aac-page
 
 # AAC on ESP32
 
-Two things decide what an ESP32 project can do with AAC: whether the chip has an **FPU**, and how much **internal RAM** the codec state needs. PSRAM is how you get past the second limit, but the profiles below all fit without it. A third lever is the build: every FAAC and FAAD feature is optional, an AAC-LC-only decoder is 34.8 KB of flash, and `-Dconst-tables=true` moves the lookup tables into flash so the decoder's static state all but disappears. See [Trim the build](#trim-the-build).
+Two things decide what an ESP32 project can do with AAC: whether the chip has an **FPU**, and how much **internal RAM** the codec state needs. PSRAM is how you get past the second limit, but the profiles below all fit without it. A third lever is the build: every FAAC and FAAD feature is optional, an AAC-LC-only decoder is 34.8 KB of flash, and `-Dconst-tables=true` moves the lookup tables into flash so the decoder's static state all but disappears. See [Build knobs](#build-knobs).
 
 ## Pick a board for your job
 
 | Product | Audio path | Board | Build | Caveat |
 | :--- | :--- | :--- | :--- | :--- |
 | Smart speaker, voice assistant | TTS and stream playback (AAC-LC, HE-AAC v1); intercom is mono voice encode | ESP32-S3 on a PSRAM module | FAAD3 and FAAC defaults; `-Dencoder-usac=true` for low-bitrate intercom | Wi-Fi and Bluetooth share internal RAM: check `heap_caps_get_free_size` before trusting a table; HE-AAC v2 decode does not run on classic |
-| Smart panel, thermostat, appliance prompts | short mono AAC-LC prompts from flash | any board with an FPU, the C6 included | trimmed decoder, 34.8 KB of flash: `-Ddecoder-sbr=false -Ddecoder-ps=false -Ddecoder-dab=false -Ddecoder-drc=false -Ddecoder-usac=false` | prompts at 24 kHz mono sit well inside the trim |
+| Smart panel, thermostat, appliance prompts | short mono AAC-LC prompts from flash | any board with an FPU, the C6 included | trimmed LC decoder, 34.8 KB of flash (see [Build knobs](#build-knobs)) | prompts at 24 kHz mono sit well inside the trim |
 | Battery doorbell, baby monitor, intercom | mono voice encode and decode, real time, no PSRAM | classic ESP32 | FAAC and FAAD defaults | the C6 sits near 0.5×, not real time; internal RAM is enough |
 | Wi-Fi speaker, internet radio | streamed AAC-LC / HE-AAC v1 decode, DAB+ optional | classic ESP32 or S3 | FAAD3 defaults (DAB frames on) | classic: HE-AAC v2 does not run, xHE music runs at 2.2× |
 | Voice recorder, dashcam | mono or stereo AAC-LC, or xHE-AAC at the lowest bitrate, into storage | S3 or classic | `-Dencoder-usac=true` for xHE | the C6 is not real time for encoding |
@@ -58,7 +58,7 @@ The 8-channel default build opens at ~164 KB for every profile and peaks there f
 The spectra and PCM buffers are sized by the build's `MAX_CHANNELS`, so open-time state is a per-build constant; `-Dmax-channels=2` shrinks it to about a quarter. SBR, PS and USAC state is allocated lazily at the first decode of a stream that needs it, so an HE-AAC or xHE-AAC stream peaks above the open-time figure. The xHE-AAC peaks are heap measured on the 2026-12 build (see [Benchmark notes](#benchmark-notes)).
 
 - **Stack:** the encoder measured 2.1 KB on an `xhe-aac-final-8` build and fits in a 3.5 KB task; the decoder measured 9.4 KB for AAC-LC and 10.2 KB for HE-AAC; budget 12 KB for a decode task.
-- **Flash and static RAM:** the default FAAD build takes about 166 KB of flash and 35 KB of static RAM; the default FAAC encoder about 57 KB. Most of FAAD's footprint is optional; see [Trim the build](#trim-the-build).
+- **Flash and static RAM:** the default FAAD build takes about 166 KB of flash and 35 KB of static RAM; the default FAAC encoder about 57 KB. Most of FAAD's footprint is optional; see [Build knobs](#build-knobs).
 - **HE-AAC v2 support costs flash and lazy heap on every HE stream.** With `-Dencoder-ps=true` the encoder gains about 10 KB of flash, and the decoder's PS state is allocated for HE streams even if you never encode v2.
 - **More channels cost nothing on stereo streams.** A 6-channel encoder build uses the same state for a stereo stream as a 2-channel build.
 
@@ -101,17 +101,27 @@ When opening the codec returns an out-of-memory error, work down this list:
 
 1. **Encode mono, or AAC-LC.** State shrinks with channel count and profile.
 2. **Leave HE-AAC v2 out of the encoder build** unless you encode v2. It adds about 10 KB of flash and PS state on every HE stream.
-3. **Trim the decoder** ([below](#trim-the-build)). That saves static RAM, not the open-time state.
+3. **Trim the decoder** ([Build knobs](#build-knobs)). That saves static RAM, not the open-time state.
 4. **Put the state in PSRAM.** Both libraries let you override `AllocMemory` and `FreeMemory` at build time. For the decoder, this moved HE-AAC v2 decode into a small internal-RAM footprint at a modest speed cost. Be aware that this moves every large `malloc` in your app.
 5. **Choose a board with more RAM.**
 
-## Trim the build
+## Build knobs
 
-The default build enables SBR, HE-AAC v2 decoding, xHE-AAC decoding, DAB and DRC; most projects need only some of these.
+The default build enables SBR, HE-AAC v2 decoding, xHE-AAC decoding, DAB and DRC; most projects need only some of these. Every knob lives here; the rest of the page only names them.
 
-- **HE-AAC v2 encode** is off by default and needs `-Dencoder-ps=true`.
-- **xHE-AAC encode** is off by default and needs `-Dencoder-usac=true`, with its costs measured in the [xHE-AAC](#xhe-aac) section.
-- **DRC:** ship `-Ddecoder-drc=false` unless your product wants loudness normalization applied by the codec: it saves 2.9 KB of flash, and FAAC writes uniDRC only on request (`-Dencoder-unidrc=true`), so a product that manages loudness itself ships neither side.
+| Knob | Default | Turning it off removes | Measured cost |
+| :--- | :--- | :--- | :--- |
+| `decoder-sbr` | on | all HE-AAC; HE streams play as the half-rate core, PS with them | −40.5 KB flash, −21.0 KB static RAM |
+| `decoder-ps` | on | HE-AAC v2 decode; those streams play as mono | −11.8 KB flash, −16.9 KB static RAM |
+| `decoder-dab` | on | DAB 960/120-sample frames; ordinary AAC unaffected | −4.7 KB flash, −13.2 KB static RAM |
+| `decoder-drc` | on | codec-side loudness normalization; products that manage loudness themselves should ship it off | −2.9 KB flash |
+| `decoder-downmix` | on | stereo downmix of 5.1/7.1 sources on narrow builds; a 6-channel build is only for discrete surround and needs PSRAM | unmeasured |
+| `decoder-usac` | on | xHE-AAC decoding | part of the 165.7 KB default |
+| `encoder-ps` | off | — (turning it on adds HE-AAC v2 encoding) | +10 KB flash, PS state on every HE stream |
+| `encoder-usac` | off | — (turning it on adds xHE-AAC encoding) | 128.3 KB encoder flash |
+| `encoder-unidrc` | off | — (turning it on writes MPEG-D DRC, about 6 KB more heap) | +6 KB heap |
+| `max-channels` | 8 | — (2 quarters open-time state and lazy state) | ~164 KB → ~40 KB |
+| `const-tables` | off | — (turning it on moves tables into flash) | static RAM to ~1 KB, flash +18–63 KB, classic decode 12–20% slower |
 
 Pick the smallest build that covers what you need.
 
@@ -119,19 +129,10 @@ Pick the smallest build that covers what you need.
 
 | You need | Decoder build | Decoder flash | Decoder static RAM | Encoder flash |
 | :--- | :--- | ---: | ---: | ---: |
-| AAC-LC | `-Ddecoder-sbr=false -Ddecoder-ps=false -Ddecoder-dab=false -Ddecoder-drc=false -Ddecoder-usac=false` | 34.8 KB | 15.9 KB | 57.4 KB |
-| + HE-AAC v1 | `-Ddecoder-ps=false -Ddecoder-dab=false -Ddecoder-drc=false -Ddecoder-usac=false` | 62.5 KB | 16.9 KB | 57.4 KB |
-| + HE-AAC v2 | `-Ddecoder-dab=false -Ddecoder-drc=false -Ddecoder-usac=false` | 76.2 KB | 21.9 KB | 67.9 KB |
-| + xHE-AAC | defaults (`-Dencoder-usac=true` to encode) | 165.7 KB | 34.7 KB | 128.3 KB |
-
-Each switch on its own, against the defaults:
-
-| Option | Removes | Flash | Static RAM |
-| :--- | :--- | :--- | :--- |
-| `-Ddecoder-dab=false` | DAB 960/120-sample frames; ordinary 1024-sample AAC is unaffected | −4.7 KB | −13.2 KB |
-| `-Ddecoder-drc=false` | Dynamic range control | −2.9 KB | none |
-| `-Ddecoder-ps=false` | HE-AAC v2 decode; those streams play as mono | −11.8 KB | −16.9 KB |
-| `-Ddecoder-sbr=false` | All HE-AAC (also removes PS); HE streams then play as the half-rate core | −40.5 KB | −21.0 KB |
+| AAC-LC | off: sbr, ps, dab, drc, usac | 34.8 KB | 15.9 KB | 57.4 KB |
+| + HE-AAC v1 | off: ps, dab, drc, usac | 62.5 KB | 16.9 KB | 57.4 KB |
+| + HE-AAC v2 | off: dab, drc, usac | 76.2 KB | 21.9 KB | 67.9 KB |
+| + xHE-AAC | defaults (`encoder-usac` to encode) | 165.7 KB | 34.7 KB | 128.3 KB |
 
 ### Recording AAC (FAAC)
 
@@ -139,8 +140,8 @@ Each switch on its own, against the defaults:
 | :--- | :--- | ---: | ---: |
 | AAC-LC (voice or music) | `-Dencoder-sbr=false` | 37.4 KB | 22.0 KB |
 | Low-bitrate HE-AAC v1 | Defaults | 47.4 KB | 22.0 KB |
-| Low-bitrate stereo HE-AAC v2 | `-Dencoder-ps=true` | 57.4 KB | 22.0 KB |
-| 5.1 surround | `-Dmax-channels=6` as well | +0.7 KB | unchanged |
+| Low-bitrate stereo HE-AAC v2 | `encoder-ps` on | 57.4 KB | 22.0 KB |
+| 5.1 surround | `max-channels=6` as well | +0.7 KB | unchanged |
 
 **Build options mostly save flash, not RAM.** The encoder's static RAM is 22 KB in every build, and its heap state depends on what you encode: mono against stereo, and AAC-LC against HE-AAC. Leave `encoder-ps` off unless you encode v2; it adds state to every HE-AAC stream.
 
@@ -162,7 +163,7 @@ Two caveats. On the classic ESP32, which reads flash through a 32 KB cache, deco
 ## Start building
 
 1. **Build for ESP-IDF** with the FAAC and FAAD sources and the [installation guide](/docs/install).
-2. **Pick build options** from the table in [Trim the build](#trim-the-build) that matches your goal.
+2. **Pick build options** from the table in [Build knobs](#build-knobs) that matches your goal.
 3. **Feed frames or PCM.** FAAD consumes AAC frames; FAAC consumes PCM. See the [libfaad API](/docs/libfaad) and [libfaac API](/docs/libfaac).
 
 **ESP8266:** not ESP-IDF. Use the Helix port in [ESP8266Audio](https://github.com/earlephilhower/ESP8266Audio).
